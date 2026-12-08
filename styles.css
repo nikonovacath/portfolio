@@ -312,12 +312,18 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (max-width: 760px) {
   .intro { margin-top: 64px; }
-  .identity { gap: 14px; }
-  .identity-links { flex: 1; }
+  .identity { gap: 18px; }
+  .identity-links {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block-start: 8px;
+  }
   .identity nav.pill { max-width: 100%; }
-  .portrait { flex-basis: 74px; height: 74px; border-radius: 18px; }
-  .portrait img { width: 98px; height: 98px; margin: -12px; }
-  .identity-links { padding-top: 5px; }
+  .identity .signature { margin: 10px 0 0 14px; }
+  .portrait { flex-basis: 82px; height: 82px; border-radius: 19px; }
+  .portrait img { width: 110px; height: 110px; margin: -14px; }
   nav.pill > * { padding: 7px 12px; }
   nav.pill > :first-child { padding-inline-start: 16px; }
   nav.pill > :is(:last-child, #portfolio-language) { padding-inline-end: 16px; }
@@ -342,6 +348,9 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
   .job-logo:not(.job-logo-aads) img { width: 100%; height: 100%; }
   .job-main strong { line-height: 1.1; }
   footer { padding-bottom: 72px; }
+}
+@media (max-width: 520px) {
+  .intro h1 { font-size: clamp(44px, 13vw, 68px); }
 }
 @media (max-width: 440px) {
   .intro, .content { width: calc(100% - 32px); }
