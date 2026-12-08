@@ -81,3 +81,76 @@ if (processCollage) {
   processCollage.addEventListener('pointerleave', resetCollage);
   motion.addEventListener('change', resetCollage);
 }
+
+const casePage = document.querySelector('.case-main');
+if (casePage) {
+  const viewer = document.createElement('dialog');
+  viewer.className = 'case-image-viewer';
+  viewer.setAttribute('aria-label', 'Просмотр изображения');
+  viewer.innerHTML = `
+    <div class="case-image-toolbar">
+      <a target="_blank" rel="noopener">Оригинал ↗</a>
+      <button type="button" aria-label="Закрыть изображение" autofocus>×</button>
+    </div>
+    <img alt="">
+  `;
+  document.body.append(viewer);
+  const fullImage = viewer.querySelector('img');
+  const original = viewer.querySelector('a');
+  const close = viewer.querySelector('button');
+  let trigger;
+
+  function viewImage(image, control, url = image.currentSrc || image.src) {
+    trigger = control;
+    fullImage.alt = image.alt;
+    fullImage.src = url;
+    original.href = url;
+    viewer.showModal();
+  }
+
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => trigger?.focus({ preventScroll: true }));
+
+  const concepts = casePage.querySelector('.maads-process-middle');
+  concepts?.setAttribute('role', 'group');
+
+  for (const image of casePage.querySelectorAll('img')) {
+    if (image.closest('.compare')) continue;
+    const link = image.closest('a');
+    const control = link || image;
+    control.classList.add('case-image-trigger');
+    if (!link) {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-label', image.alt ? `Увеличить — ${image.alt}` : 'Увеличить концепт');
+      image.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        viewImage(image, image);
+      });
+    }
+    control.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewImage(image, control, link?.href);
+    });
+  }
+
+  for (const compare of casePage.querySelectorAll('.compare')) {
+    const controls = document.createElement('div');
+    controls.className = 'case-compare-zoom';
+    for (const [selector, label] of [['.compare-before', 'До'], ['.compare-after', 'После']]) {
+      const image = compare.querySelector(selector);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = `${label} ↗`;
+      button.setAttribute('aria-label', `Увеличить интерфейс ${label.toLowerCase()} редизайна`);
+      button.addEventListener('click', () => viewImage(image, button));
+      controls.append(button);
+    }
+    compare.after(controls);
+  }
+}

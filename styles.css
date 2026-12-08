@@ -770,3 +770,48 @@ a.signature { color: inherit; }
   .js .case.case-pending[data-reveal].is-visible { opacity: .63; }
 }
 .case-pending .case-art { background: #eef0f4; }
+
+.showcase { touch-action: pan-y pinch-zoom; }
+.case-image-trigger { cursor: zoom-in; }
+.case-image-trigger:focus-visible { outline: 2px solid #587bc6; outline-offset: -3px; }
+.case-main .maads-cover-motion { pointer-events: none; }
+.maads-process-middle .case-image-trigger { pointer-events: auto; }
+.case-compare-zoom { display: flex; justify-content: flex-end; gap: 8px; margin-top: -20px; }
+.case-compare-zoom button,
+.case-image-toolbar > * {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: #fff;
+  color: #21253b;
+  font: 500 14px/20px Geist, sans-serif;
+  cursor: pointer;
+}
+.case-image-viewer {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 12px;
+  border: 0;
+  margin: 0;
+  background: rgb(16 19 29 / .96);
+}
+.case-image-viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+}
+.case-image-toolbar { display: flex; justify-content: flex-end; gap: 8px; }
+.case-image-toolbar button { font-size: 22px; }
+.case-image-viewer img {
+  place-self: center;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+html:has(.case-image-viewer[open]) { overflow: hidden; }

@@ -56,6 +56,7 @@ let position = 0;
 let direction = 1;
 let speed = 0;
 let pointerBias = 0;
+let showcaseTouch;
 let previousTime = 0;
 let previousScroll = scrollY;
 
@@ -89,6 +90,7 @@ function measureShowcase() {
 }
 
 function positionShowcaseTiles() {
+  position = ((position + cycle / 2) % cycle + cycle) % cycle - cycle / 2;
   for (const {tile, index, width, center} of positions) {
     const slot = index + position / tileStep;
     const distance = Math.abs(slot);
@@ -109,7 +111,7 @@ function animateShowcase(time) {
   previousTime = time;
   previousScroll = scrollY;
 
-  if (elapsed > 0) {
+  if (elapsed > 0 && !showcaseTouch?.dragging) {
     if (scrollDelta) direction = Math.sign(scrollDelta);
     const scrollSpeed = Math.min(1150, Math.abs(scrollDelta) / elapsed);
     const pointerSpeed = -Math.sign(pointerBias) * 360 * Math.abs(pointerBias) ** 1.65;
@@ -118,8 +120,6 @@ function animateShowcase(time) {
       : pointerSpeed;
     speed += (targetSpeed - speed) * (1 - Math.exp(-elapsed / .16));
     position -= speed * elapsed;
-    if (position < -cycle / 2) position += cycle;
-    if (position > cycle / 2) position -= cycle;
     positionShowcaseTiles();
 
     showcaseTrack.style.setProperty('--showcase-offset', position.toFixed(2) + 'px');
@@ -152,14 +152,42 @@ function updateShowcaseMotion() {
   }
 }
 
+showcase.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'touch' || !event.isPrimary) return;
+  showcaseTouch = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
+  showcase.setPointerCapture(event.pointerId);
+});
+
 showcase.addEventListener('pointermove', event => {
-  if (event.pointerType === 'touch') return;
+  if (event.pointerType === 'touch') {
+    const touch = showcaseTouch;
+    if (touch?.id !== event.pointerId) return;
+    const dx = event.clientX - touch.x;
+    if (!touch.dragging) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(event.clientY - touch.y)) return;
+      touch.dragging = true;
+      pointerBias = speed = 0;
+      measureShowcase();
+      showcaseTrack.setAttribute('data-moving', '');
+    }
+    const scale = showcaseTrack.getBoundingClientRect().width / showcaseTrack.offsetWidth;
+    position += dx / (scale || 1);
+    touch.x = event.clientX;
+    direction = -Math.sign(dx) || direction;
+    positionShowcaseTiles();
+    return;
+  }
   const {left, width} = showcase.getBoundingClientRect();
   const relativeX = ((event.clientX - left) / width) * 2 - 1;
   const deadZone = .18;
   const strength = Math.min(1, Math.max(0, (Math.abs(relativeX) - deadZone) / (1 - deadZone)));
   pointerBias = Math.sign(relativeX) * strength;
 });
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  showcase.addEventListener(type, event => {
+    if (showcaseTouch?.id === event.pointerId) showcaseTouch = undefined;
+  });
+}
 showcase.addEventListener('pointerleave', () => { pointerBias = 0; });
 
 new IntersectionObserver(([entry]) => {
