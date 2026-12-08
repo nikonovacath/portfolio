@@ -157,8 +157,8 @@ h1 strong { font-weight: 500; }
   0%, 48% { opacity: 1; }
   49%, 100% { opacity: 0; }
 }
-@media (max-width: 760px) {
-  .hero-title-line strong { display: block; font-weight: inherit; width: max-content; }
+@media (max-width: 520px) {
+  .hero-title-domain { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-title-word[data-typing]::after { display: none; }
