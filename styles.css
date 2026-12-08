@@ -320,7 +320,11 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
     align-items: flex-start;
     padding-block-start: 0;
   }
-  .identity nav.pill { max-width: 100%; }
+  .identity nav.pill { max-width: var(--mobile-menu-width, 100%); }
+  .identity nav.pill.pill-overflows {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
   .identity .signature { margin: 10px 0 0 14px; }
   .portrait { flex-basis: 82px; height: 82px; border-radius: 19px; }
   .portrait img { width: 110px; height: 110px; margin: -14px; }
