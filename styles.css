@@ -60,6 +60,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #587bc6; outline-offs
 }
 nav.pill {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
   isolation: isolate;
   background: linear-gradient(180deg, rgb(255 255 255 / .04), rgb(255 255 255 / .82));
   -webkit-backdrop-filter: blur(15px) saturate(1.25);
@@ -74,11 +79,8 @@ nav.pill {
 .identity nav.pill {
   width: max-content;
   max-width: calc(50vw + 170px);
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
-.identity nav.pill > * { flex: 0 0 auto; }
+nav.pill > * { flex: 0 0 auto; }
 nav.pill > :not(:first-child)::before {
   inset-inline-start: -7px;
   width: 14px;
@@ -313,7 +315,6 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
   .identity { gap: 14px; }
   .identity-links { flex: 1; }
   .identity nav.pill { max-width: 100%; }
-  .identity nav.pill > :first-child { padding-inline-start: 16px; }
   .identity .pill-arrow {
     position: sticky;
     inset-inline-end: 0;
@@ -323,8 +324,9 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
   .portrait { flex-basis: 74px; height: 74px; border-radius: 18px; }
   .portrait img { width: 98px; height: 98px; margin: -12px; }
   .identity-links { padding-top: 5px; }
-  .pill > * { padding-inline: 12px; }
-  .pill .pill-arrow { padding-inline: 12px; }
+  nav.pill > * { padding: 7px 12px; }
+  nav.pill > :first-child { padding-inline-start: 16px; }
+  nav.pill > :is(:last-child, #portfolio-language) { padding-inline-end: 16px; }
   .signature { margin-left: 12px; }
   h1 { font-size: clamp(38px, 10.5vw, 80px); line-height: 1.03; }
   .showcase { margin-top: 72px; }
@@ -349,8 +351,8 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
 }
 @media (max-width: 440px) {
   .intro, .content { width: calc(100% - 32px); }
-  .identity .pill { font-size: 14px; }
-  .identity nav.pill > * { padding: 7px clamp(6px, 2vw, 9px); }
+  nav.pill { font-size: 14px; }
+  nav.pill > * { padding-inline: clamp(7px, 2vw, 10px); }
   .case-copy { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -503,8 +505,6 @@ a.signature { color: inherit; }
 }
 @media (max-width: 440px) {
   .case-bar, .case-main { width: calc(100% - 32px); }
-  .case-bar .pill { font-size: 14px; }
-  .case-bar .pill > * { padding: 7px 10px; }
 }
 
 @property --pos { syntax: "<percentage>"; inherits: true; initial-value: 45.2%; }
