@@ -312,13 +312,13 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (max-width: 760px) {
   .intro { margin-top: 64px; }
-  .identity { gap: 18px; }
+  .identity { gap: 18px; align-items: center; }
   .identity-links {
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding-block-start: 8px;
+    padding-block-start: 0;
   }
   .identity nav.pill { max-width: 100%; }
   .identity .signature { margin: 10px 0 0 14px; }
@@ -328,7 +328,7 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
   nav.pill > :first-child { padding-inline-start: 16px; }
   nav.pill > :is(:last-child, #portfolio-language) { padding-inline-end: 16px; }
   .signature { margin-left: 12px; }
-  h1 { font-size: clamp(38px, 10.5vw, 80px); line-height: 1.03; }
+  h1 { font-size: clamp(38px, 10.5vw, 80px); line-height: .975; }
   .showcase { margin-top: 72px; }
   .showcase-track { zoom: .73; }
   .content { margin-top: 62px; }
