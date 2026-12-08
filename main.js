@@ -3,6 +3,7 @@ const portfolioMenu = menuToggle.closest('nav');
 const extraItems = [...portfolioMenu.querySelectorAll('.pill-extra')];
 let menuResize;
 let menuContentMotion = [];
+const mobileMenu = matchMedia('(max-width: 760px)');
 const menuMotionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setPortfolioMenuExpanded(expanded, animate = true) {
@@ -36,9 +37,17 @@ menuToggle.addEventListener('click', event => {
   if (event.detail === 0) extraItems[0].focus({ preventScroll: true });
 });
 new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) setPortfolioMenuExpanded(false);
+  if (!mobileMenu.matches && !entry.isIntersecting) setPortfolioMenuExpanded(false);
 }).observe(portfolioMenu);
-window.addEventListener('pagehide', () => setPortfolioMenuExpanded(false, false));
+function syncMobileMenu() {
+  setPortfolioMenuExpanded(mobileMenu.matches, false);
+  portfolioMenu.scrollLeft = 0;
+}
+mobileMenu.addEventListener('change', syncMobileMenu);
+syncMobileMenu();
+window.addEventListener('pagehide', () => {
+  if (!mobileMenu.matches) setPortfolioMenuExpanded(false, false);
+});
 
 const showcase = document.querySelector('.showcase');
 const showcaseTrack = showcase.querySelector('.showcase-track');

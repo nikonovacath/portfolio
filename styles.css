@@ -315,12 +315,6 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
   .identity { gap: 14px; }
   .identity-links { flex: 1; }
   .identity nav.pill { max-width: 100%; }
-  .identity .pill-arrow {
-    position: sticky;
-    inset-inline-end: 0;
-    z-index: 1;
-    background: #f9f9f9;
-  }
   .portrait { flex-basis: 74px; height: 74px; border-radius: 18px; }
   .portrait img { width: 98px; height: 98px; margin: -12px; }
   .identity-links { padding-top: 5px; }
