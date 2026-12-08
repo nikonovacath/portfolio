@@ -39,25 +39,11 @@ menuToggle.addEventListener('click', event => {
 new IntersectionObserver(([entry]) => {
   if (!mobileMenu.matches && !entry.isIntersecting) setPortfolioMenuExpanded(false);
 }).observe(portfolioMenu);
-function fitMobileMenu() {
-  if (!mobileMenu.matches) {
-    portfolioMenu.style.removeProperty('--mobile-menu-width');
-    portfolioMenu.classList.remove('pill-overflows');
-    return;
-  }
-  const left = portfolioMenu.getBoundingClientRect().left;
-  const available = document.documentElement.clientWidth - left;
-  portfolioMenu.style.setProperty('--mobile-menu-width', `${available}px`);
-  portfolioMenu.classList.toggle('pill-overflows', portfolioMenu.scrollWidth > portfolioMenu.clientWidth + 1);
-}
 function syncMobileMenu() {
   setPortfolioMenuExpanded(mobileMenu.matches, false);
   portfolioMenu.scrollLeft = 0;
-  fitMobileMenu();
 }
 mobileMenu.addEventListener('change', syncMobileMenu);
-window.addEventListener('resize', fitMobileMenu);
-document.fonts.ready.then(fitMobileMenu);
 syncMobileMenu();
 window.addEventListener('pagehide', () => {
   if (!mobileMenu.matches) setPortfolioMenuExpanded(false, false);
