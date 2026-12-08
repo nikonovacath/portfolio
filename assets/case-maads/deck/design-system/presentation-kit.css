@@ -1,0 +1,386 @@
+/* MAADS presentation system · v1.1
+   Copy this file into each new deck. The source deck remains untouched. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Geist:wght@100..900&display=swap');
+
+:root {
+  color-scheme: light;
+  --maads-font-display: 'Bricolage Grotesque', Arial, sans-serif;
+  --maads-font-body: 'Geist', Arial, sans-serif;
+
+  --maads-ink: #1a1a1a;
+  --maads-ink-deep: #04090b;
+  --maads-surface-dark: #272727;
+  --maads-surface-dark-raised: #333333;
+  --maads-paper: #f6f6f4;
+  --maads-white: #ffffff;
+  --maads-text-muted: #535353;
+  --maads-text-on-dark-muted: #c2c2c2;
+  --maads-accent: #ff9153;
+  --maads-accent-soft: #ffac7e;
+  --maads-border-light: #d6d6d4;
+  --maads-border-dark: #484848;
+  --maads-border-photo-dark: #484848;
+  /* Supporting colors already present in the reference deck. */
+  --maads-black: #000000;
+  --maads-stage: #0d0d0d;
+  --maads-ink-soft: #121212;
+  --maads-ink-sharp: #101010;
+  --maads-text-mid: #404040;
+  --maads-text-dim: #707070;
+  --maads-text-on-dark-soft: #cdcdcd;
+  --maads-text-on-dark-dim: #a2a2a2;
+  --maads-border-neutral: #939393;
+  --maads-border-image: #8e8e8e;
+  --maads-border-chip: #d7d7d7;
+  --maads-border-dark-soft: #494949;
+  --maads-border-line: rgba(147, 147, 147, .37);
+  --maads-accent-bright: #ff6b39;
+  --maads-control-overlay: rgba(20, 20, 20, .75);
+  --maads-control-fill: rgba(255, 255, 255, .12);
+  --maads-control-fill-hover: rgba(255, 255, 255, .24);
+  --maads-photo-glow: rgba(243, 243, 243, .13);
+  --maads-photo-glow-strong: rgba(243, 243, 243, .25);
+  --maads-accent-glow: rgba(248, 62, 0, .49);
+  --maads-shadow-soft: rgba(64, 64, 64, .16);
+
+  --maads-space-1: 8px;
+  --maads-space-2: 12px;
+  --maads-space-3: 16px;
+  --maads-space-4: 24px;
+  --maads-space-5: 32px;
+  --maads-space-6: 40px;
+  --maads-space-7: 60px;
+  /* Fixed spacing steps for migrating exact layouts. Unlike the responsive
+     semantic steps above, these retain their value at every breakpoint. */
+  --maads-unit-2: 2px;
+  --maads-unit-4: 4px;
+  --maads-unit-6: 6px;
+  --maads-unit-8: 8px;
+  --maads-unit-10: 10px;
+  --maads-unit-12: 12px;
+  --maads-unit-14: 14px;
+  --maads-unit-16: 16px;
+  --maads-unit-18: 18px;
+  --maads-unit-20: 20px;
+  --maads-unit-22: 22px;
+  --maads-unit-24: 24px;
+  --maads-unit-26: 26px;
+  --maads-unit-28: 28px;
+  --maads-unit-30: 30px;
+  --maads-unit-32: 32px;
+  --maads-unit-34: 34px;
+  --maads-unit-36: 36px;
+  --maads-unit-38: 38px;
+  --maads-unit-40: 40px;
+  --maads-unit-44: 44px;
+  --maads-unit-46: 46px;
+  --maads-unit-48: 48px;
+  --maads-unit-50: 50px;
+  --maads-unit-52: 52px;
+  --maads-unit-56: 56px;
+  --maads-unit-60: 60px;
+  --maads-unit-70: 70px;
+  --maads-unit-80: 80px;
+
+  --maads-radius-small: 16px;
+  --maads-radius-chip: 20px;
+  --maads-radius-card: 32px;
+  --maads-radius-panel: 40px;
+  --maads-radius-pill: 999px;
+  --maads-radius-mobile-panel: 28px;
+  --maads-radius-mobile-card: 24px;
+  --maads-radius-mobile-chip: 16px;
+
+  --maads-slide-width: 1920;
+  --maads-slide-height: 1080;
+  --maads-slide-gutter: 10px;
+  --maads-panel-inset: 60px;
+
+  --maads-display-axes: 'opsz' 14, 'wdth' 100;
+  --maads-weight-regular: 400;
+  --maads-weight-medium: 500;
+  --maads-weight-semibold: 600;
+  --maads-weight-bold: 700;
+  --maads-tracking-display: -.06em;
+  --maads-tracking-card: -.03em;
+  --maads-tracking-quote: -.03em;
+  --maads-tracking-figure: -.07em;
+  --maads-tracking-body: -.02em;
+  --maads-cover-size: 136px;
+  --maads-cover-line: 122px;
+  --maads-contact-title-size: 96px;
+  --maads-contact-title-line: 86px;
+  --maads-title-size: 80px;
+  --maads-title-line: 76px;
+  --maads-section-size: 62px;
+  --maads-section-line: 60px;
+  --maads-subtitle-size: 48px;
+  --maads-subtitle-line: 54px;
+  --maads-card-title-size: 36px;
+  --maads-card-title-line: 40px;
+  --maads-compact-title-size: 32px;
+  --maads-compact-title-line: 38px;
+  --maads-quote-size: 30px;
+  --maads-quote-line: 36px;
+  --maads-label-size: 22px;
+  --maads-label-line: 26px;
+  --maads-figure-size: 56px;
+  --maads-figure-line: 54px;
+  --maads-body-size: 24px;
+  --maads-body-line: 36px;
+  --maads-body-compact-size: 22px;
+  --maads-body-compact-line: 32px;
+  --maads-small-size: 20px;
+  --maads-small-line: 28px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--maads-font-body); color: var(--maads-ink); -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+
+/* Desktop keeps the actual 1920×1080 slide composition. The runtime scales
+   the entire canvas to the viewport; mobile reflows its contents. */
+.maads-deck {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+  gap: var(--maads-viewport-gap, 0px); padding-block: calc(var(--maads-viewport-gap, 0px) / 2);
+  overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory;
+  scrollbar-width: none; background: var(--maads-ink-deep);
+}
+.maads-deck::-webkit-scrollbar { display: none; }
+.maads-slide {
+  position: relative; flex: none;
+  width: 1920px; height: 1080px;
+  padding: var(--maads-slide-gutter);
+  background: var(--maads-white); overflow: hidden;
+  zoom: var(--maads-scale, 1);
+  scroll-snap-align: center; scroll-snap-stop: always;
+}
+.maads-slide__panel {
+  width: 100%; height: 100%;
+  padding: var(--maads-panel-inset);
+  border-radius: var(--maads-radius-panel);
+  background: var(--maads-paper);
+  overflow: hidden;
+}
+.maads-slide__panel--dark { background: var(--maads-ink); color: var(--maads-white); }
+.maads-slide__panel--accent { background: var(--maads-accent); }
+
+/* Typography roles retain the original deck’s font families and optical axes. */
+.maads-cover {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-cover-size);
+  line-height: var(--maads-cover-line);
+  font-weight: var(--maads-weight-bold);
+  letter-spacing: var(--maads-tracking-display);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-contact-title {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-contact-title-size);
+  line-height: var(--maads-contact-title-line);
+  font-weight: var(--maads-weight-bold);
+  letter-spacing: var(--maads-tracking-display);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-title {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-title-size);
+  line-height: var(--maads-title-line);
+  font-weight: var(--maads-weight-bold);
+  letter-spacing: var(--maads-tracking-display);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-section-title {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-section-size);
+  line-height: var(--maads-section-line);
+  font-weight: var(--maads-weight-bold);
+  letter-spacing: var(--maads-tracking-display);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-subtitle {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-subtitle-size);
+  line-height: var(--maads-subtitle-line);
+  font-weight: var(--maads-weight-semibold);
+  letter-spacing: var(--maads-tracking-display);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-card-title {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-card-title-size);
+  line-height: var(--maads-card-title-line);
+  font-weight: var(--maads-weight-semibold);
+  letter-spacing: var(--maads-tracking-card);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-compact-title {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-compact-title-size);
+  line-height: var(--maads-compact-title-line);
+  font-weight: var(--maads-weight-semibold);
+  letter-spacing: var(--maads-tracking-card);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-quote {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-quote-size);
+  line-height: var(--maads-quote-line);
+  font-weight: var(--maads-weight-semibold);
+  letter-spacing: var(--maads-tracking-quote);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-label {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-label-size);
+  line-height: var(--maads-label-line);
+  font-weight: var(--maads-weight-semibold);
+  letter-spacing: var(--maads-tracking-card);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-figure {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-figure-size);
+  line-height: var(--maads-figure-line);
+  font-weight: var(--maads-weight-regular);
+  letter-spacing: var(--maads-tracking-figure);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-body {
+  margin: 0;
+  font-family: var(--maads-font-body);
+  font-size: var(--maads-body-size);
+  line-height: var(--maads-body-line);
+  font-weight: var(--maads-weight-regular);
+  letter-spacing: var(--maads-tracking-body);
+  font-variation-settings: normal;
+}
+.maads-body-compact {
+  margin: 0;
+  font-family: var(--maads-font-body);
+  font-size: var(--maads-body-compact-size);
+  line-height: var(--maads-body-compact-line);
+  font-weight: var(--maads-weight-regular);
+  letter-spacing: var(--maads-tracking-body);
+  font-variation-settings: normal;
+}
+.maads-small {
+  margin: 0;
+  font-family: var(--maads-font-body);
+  font-size: var(--maads-small-size);
+  line-height: var(--maads-small-line);
+  font-weight: var(--maads-weight-regular);
+  letter-spacing: var(--maads-tracking-body);
+  font-variation-settings: normal;
+}
+.maads-stat {
+  margin: 0;
+  font-family: var(--maads-font-display);
+  font-size: var(--maads-cover-size);
+  line-height: var(--maads-cover-line);
+  font-weight: var(--maads-weight-bold);
+  letter-spacing: var(--maads-tracking-display);
+  font-variation-settings: var(--maads-display-axes);
+}
+.maads-muted { color: var(--maads-text-muted); }
+.maads-slide__panel--dark .maads-muted, .maads-card--dark .maads-muted { color: var(--maads-text-on-dark-muted); }
+
+.maads-card {
+  padding: var(--maads-space-6);
+  background: var(--maads-white);
+  border: 1px solid var(--maads-border-light);
+  border-radius: var(--maads-radius-card);
+}
+.maads-card--dark { background: var(--maads-surface-dark); color: var(--maads-white); border-color: var(--maads-border-dark); }
+.maads-card--accent { background: var(--maads-accent-soft); border-color: transparent; }
+.maads-chip {
+  display: inline-flex; align-items: center; min-height: 48px;
+  padding: 9px 24px; border: 1px solid var(--maads-border-light);
+  border-radius: var(--maads-radius-chip);
+  background: var(--maads-white); color: var(--maads-ink-deep);
+  font: 500 var(--maads-small-size)/var(--maads-small-line) var(--maads-font-body);
+}
+.maads-chip--accent { background: var(--maads-accent); border-color: var(--maads-accent); }
+.maads-rule { height: 1px; border: 0; background: var(--maads-border-light); }
+.maads-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--maads-space-3); }
+.maads-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--maads-space-3); }
+.maads-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--maads-space-3); }
+
+@media (max-width: 900px) {
+  :root {
+    --maads-slide-gutter: 6px;
+    --maads-panel-inset: 24px;
+    --maads-panel-padding-block: 60px;
+    --maads-card-padding-block: 40px;
+    --maads-space-1: 6px;
+    --maads-space-2: 8px;
+    --maads-space-3: 10px;
+    --maads-space-4: 16px;
+    --maads-space-5: 24px;
+    --maads-space-6: 32px;
+    --maads-space-7: 40px;
+    --maads-radius-small: 16px;
+    --maads-radius-chip: 16px;
+    --maads-radius-card: 24px;
+    --maads-radius-panel: 28px;
+    --maads-tracking-display: -.05em;
+    --maads-tracking-card: -.025em;
+    --maads-tracking-quote: -.024em;
+    --maads-tracking-figure: -.06em;
+    --maads-tracking-body: -.012em;
+    --maads-cover-size: 48px;
+    --maads-cover-line: 46px;
+    --maads-contact-title-size: 40px;
+    --maads-contact-title-line: 40px;
+    --maads-title-size: 40px;
+    --maads-title-line: 40px;
+    --maads-section-size: 40px;
+    --maads-section-line: 40px;
+    --maads-subtitle-size: 26px;
+    --maads-subtitle-line: 30px;
+    --maads-card-title-size: 22px;
+    --maads-card-title-line: 26px;
+    --maads-compact-title-size: 22px;
+    --maads-compact-title-line: 26px;
+    --maads-quote-size: 21px;
+    --maads-quote-line: 27px;
+    --maads-label-size: 18px;
+    --maads-label-line: 22px;
+    --maads-figure-size: 40px;
+    --maads-figure-line: 40px;
+    --maads-body-size: 14px;
+    --maads-body-line: 21px;
+    --maads-body-compact-size: 14px;
+    --maads-body-compact-line: 21px;
+    --maads-small-size: 14px;
+    --maads-small-line: 20px;
+  }
+  .maads-deck { position: static; display: block; overflow: visible; padding: 0; background: var(--maads-white); }
+  .maads-slide { width: 100%; height: auto; min-height: 0; overflow: visible; zoom: 1; }
+  .maads-slide + .maads-slide { margin-top: 6px; }
+  .maads-slide__panel { height: auto; min-height: 0; overflow: visible; padding-block: var(--maads-panel-padding-block); }
+  .maads-card { padding: var(--maads-card-padding-block) var(--maads-space-5); }
+  .maads-chip { min-height: 0; padding: 7px 14px; }
+  .maads-grid-2, .maads-grid-3, .maads-grid-4 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 380px) {
+  :root { --maads-cover-size: 40px; --maads-cover-line: 40px; --maads-title-size: 36px; --maads-title-line: 36px; --maads-section-size: 36px; --maads-section-line: 36px; --maads-contact-title-size: 36px; --maads-contact-title-line: 36px; --maads-panel-inset: 20px; }
+}
+
+@media print {
+  @page { size: 16in 9in; margin: 0; }
+  .maads-slide { break-after: page; width: 100%; height: 100vh; aspect-ratio: auto; }
+  .maads-slide:last-child { break-after: auto; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

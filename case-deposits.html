@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кейс Кати Никоновой: редизайн пополнения баланса в AADS.">
+  <title>Единый сценарий пополнения в AADS — Катя Никонова</title>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="common.js" defer></script>
+</head>
+<body class="case-page case-deposits-page">
+  <div class="case-bar">
+    <nav class="pill case-back" aria-label="Навигация по кейсу">
+      <a href="index.html#work"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" aria-hidden="true"><path d="M13.7293 15.5505C13.9026 15.7097 14 15.9257 14 16.1509C14 16.3761 13.9026 16.5921 13.7293 16.7513C13.556 16.9105 13.3209 17 13.0758 17C12.8306 17 12.5956 16.9105 12.4222 16.7513L6.27137 11.1004C6.18535 11.0217 6.1171 10.9281 6.07054 10.8251C6.02397 10.722 6 10.6116 6 10.5C6 10.3884 6.02397 10.278 6.07054 10.1749C6.1171 10.0719 6.18535 9.97834 6.27137 9.89959L12.4222 4.2487C12.5956 4.08946 12.8306 4 13.0758 4C13.3209 4 13.556 4.08946 13.7293 4.2487C13.9026 4.40794 14 4.62391 14 4.8491C14 5.0743 13.9026 5.29027 13.7293 5.44951L8.23273 10.4993L13.7293 15.5505Z" fill="currentColor"/></svg>все кейсы</a>
+    </nav>
+    <nav class="pill" aria-label="Связаться">
+      <a href="https://t.me/nikonovacath" target="_blank" rel="noopener">telegram</a>
+    </nav>
+  </div>
+
+  <main class="case-main">
+    <header class="case-hero">
+      <div class="case-hero-copy">
+        <h1 class="case-title" data-reveal="soft">Единый сценарий пополнения в AADS</h1>
+        <dl class="case-meta" data-reveal style="--d: 120ms">
+          <div><dt>продукт:</dt><dd>AADS</dd></div>
+          <div><dt>роль:</dt><dd>UX/UI Designer</dd></div>
+          <div><dt>индустрия:</dt><dd>adtech, web3</dd></div>
+          <div><dt>фокус:</dt><dd>платёжный сценарий</dd></div>
+        </dl>
+      </div>
+      <div class="case-art hero-cover deposit-art" data-reveal="scale" style="--d: 180ms">
+        <img src="assets/case-deposits/figma-cover-4x.png" width="2096" height="1380" alt="Форма пополнения баланса в AADS">
+      </div>
+    </header>
+
+    <div class="case-body">
+      <hr data-reveal>
+
+      <section class="case-text case-text-tight case-intro" data-reveal>
+        <h2>Пополнение баланса из набора вкладок и полей превратилось в сценарий из трёх шагов.</h2>
+        <p>Теперь пользователь выбирает валюту, затем сеть или способ оплаты, затем видит сумму и реквизиты. В первую неделю после релиза пользователи сделали 63 депозита против 52 неделей ранее (+21%).</p>
+      </section>
+
+      <div class="case-video" data-reveal="rise">
+        <video autoplay muted loop playsinline preload="metadata" controls width="1768" height="1012" aria-label="Демонстрация пополнения баланса в AADS">
+          <source src="assets/deposit-demo.webm" type="video/webm">
+          <source src="assets/deposit-demo.mp4" type="video/mp4">
+          <a href="assets/deposit-demo.mp4">Открыть видео MP4</a>
+        </video>
+      </div>
+
+      <section class="case-text case-text-tight" data-reveal>
+        <h2>Контекст</h2>
+        <p>AADS — рекламная сеть, в которой можно платить фиатом и криптовалютой. Без пополнения баланса кампанию не запустить, поэтому пополнение — обязательный шаг для каждого рекламодателя.</p>
+      </section>
+
+      <section class="case-text case-text-tight" data-reveal>
+        <h2>Задача</h2>
+        <p>Форма пополнения показывала всё сразу: выбор получателя, вкладки сетей, список монет, адрес, QR-код, минимальную сумму и примечания. Чтобы просто пополнить баланс, приходилось разбираться во всех этих деталях.</p>
+        <p>Нужно было сохранить все способы оплаты и провести пользователя по ним шаг за шагом.</p>
+      </section>
+
+      <section class="case-text case-text-tight" data-reveal>
+        <h2>Моя роль</h2>
+        <p>Я вела этот сценарий целиком: разбирала референсы, проектировала экраны и состояния, согласовывала решения с проджект-менеджерами и разработчиками. Решения мы принимали вместе. Эта работа была частью <a class="case-inline-link" href="case-aads.html">общего редизайна платформы</a>.</p>
+      </section>
+
+      <hr data-reveal>
+
+      <section class="case-text" data-reveal>
+        <h2>Как было устроено пополнение</h2>
+        <p>В старой форме пользователь сначала выбирал, куда внести средства. Для кампании в той же форме открывался калькулятор на нужное число дней. Способ оплаты и сеть были вынесены в ряд вкладок, а монета выбиралась отдельным списком.</p>
+        <p>Рядом уже были адрес, QR-код, минимальная сумма и примечания к переводу. По мере добавления способов оплаты такой набор вкладок становилось сложнее расширять и объяснять.</p>
+      </section>
+
+      <div class="deposit-old-review" data-reveal="rise">
+        <figure>
+          <figcaption>старая форма</figcaption>
+          <a href="assets/case-deposits/old-account.png" target="_blank" rel="noopener" aria-label="Увеличить скриншот старой формы">
+            <img src="assets/case-deposits/old-account.png" width="873" height="845" alt="Старая форма пополнения баланса" loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <dl aria-label="Проблемы старой формы">
+          <div>
+            <dt>Непонятно, с чего начать</dt>
+            <dd>Выбор монеты, реквизиты и предупреждения видны сразу.</dd>
+          </div>
+          <div>
+            <dt>Для каждой новой сети нужна вкладка</dt>
+            <dd>Чем больше сетей, тем сложнее найти нужную. Сложно для масштабирования.</dd>
+          </div>
+          <div>
+            <dt>Адрес и QR-код разнесены</dt>
+            <dd>Поле слева и QR справа. Связь между ними приходится угадывать.</dd>
+          </div>
+          <div>
+            <dt>Минимум выглядит как ошибка</dt>
+            <dd>Обычное условие перевода выглядит как сообщение о проблеме.</dd>
+          </div>
+          <div>
+            <dt>Адрес нельзя сверить целиком</dt>
+            <dd>Последние символы скрыты.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <hr data-reveal>
+
+      <section class="case-text case-list" data-reveal>
+        <h2>Как устроено пополнение в других продуктах</h2>
+        <p>Проработку начали с бенчмаркинга: сравнили, как устроено пополнение в рекламных сетях и на криптобиржах. В одной рекламной сети пользователь выбирал между BTC и картой, в другой адреса и условия были разложены по валютам.</p>
+        <p>В AADS много способов пополнения, и это преимущество продукта, которое нужно было сохранить. За основу взяли последовательность, которую используют криптобиржи: сначала монета, потом сеть и только после этого адрес. Так следующий шаг появляется тогда, когда он нужен, и форма не показывает лишнего.</p>
+      </section>
+      <div class="deposit-benchmarks" data-reveal="rise">
+        <figure>
+          <a class="benchmark-shot" href="assets/case-deposits/benchmark-1370.png" target="_blank" rel="noopener" aria-label="Увеличить скриншот выбора BTC или карты">
+            <span><img src="assets/case-deposits/benchmark-1370.png" alt="Форма пополнения с выбором BTC или карты" loading="lazy"></span>
+          </a>
+          <figcaption>
+            <p class="benchmark-kind">Рекламная сеть</p>
+            <h3>BTC или карта</h3>
+            <p>Два способа оплаты видны сразу. В AADS такой список был бы гораздо длиннее.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="benchmark-shot" href="assets/case-deposits/benchmark-1371.png" target="_blank" rel="noopener" aria-label="Увеличить скриншот реквизитов по валютам">
+            <span><img src="assets/case-deposits/benchmark-1371.png" alt="Отдельные блоки с реквизитами по валютам" loading="lazy"></span>
+          </a>
+          <figcaption>
+            <p class="benchmark-kind">Рекламная сеть</p>
+            <h3>Свои реквизиты для каждой валюты</h3>
+            <p>Адреса и условия доступны сразу, но каждый новый вариант удлиняет страницу.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="benchmark-shot" href="assets/case-deposits/benchmark-1372.png" target="_blank" rel="noopener" aria-label="Увеличить скриншот пополнения на криптобирже">
+            <span><img src="assets/case-deposits/benchmark-1372.png" alt="Интерфейс криптобиржи с выбором монеты и сети" loading="lazy"></span>
+          </a>
+          <figcaption>
+            <p class="benchmark-kind">Криптобиржа</p>
+            <h3>Сначала монета, затем сеть</h3>
+            <p>Реквизиты появляются после выбора. Так можно предложить много вариантов без длинного списка адресов.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <hr data-reveal>
+
+      <section class="case-text case-list" data-reveal>
+        <h2>Как пересобрали сценарий пополнения</h2>
+        <p>Разложили пополнение на три действия. Сначала пользователь выбирает валюту, затем сеть или способ оплаты, после этого видит сумму и реквизиты.</p>
+        <ol>
+          <li><strong>Валюта.</strong> BTC, USDT, BNB и SOL вынесли в быстрый выбор по данным компании. Остальные валюты доступны через поиск.</li>
+          <li><strong>Сеть или способ оплаты.</strong> После выбора валюты форма показывает доступные для неё варианты.</li>
+          <li><strong>Сумма и реквизиты.</strong> Можно посмотреть эквивалент суммы в долларах и получить данные для перевода. Для кампании сохранили калькулятор бюджета на нужное число дней.</li>
+        </ol>
+        <p>Рассматривали отдельную страницу оплаты, но оставили форму в модальном окне. Так рекламодатель может пополнить баланс прямо со страницы кампании и продолжить работу на ней.</p>
+      </section>
+
+      <section class="case-text" data-reveal>
+        <h2>Выбор и реквизиты в одном окне</h2>
+        <p>В первой версии выбор валюты и сети был на одном экране, а реквизиты и условия перевода — на другом. Мы быстро объединили их, потому что для сравнения условий разных сетей приходилось каждый раз возвращаться к выбору.</p>
+        <p>Порядок действий сохранили внутри одного окна. Реквизиты открываются после выбора способа оплаты, а при смене валюты или сети адрес и условия обновляются на месте.</p>
+        <p>Для банковской карты сделали отдельную ветку через Changelly. Сумма считается в фиатной валюте, а форма объясняет, что средства зачислятся в BTC. Для Lightning предусмотрели подсказку о скорости перевода.</p>
+      </section>
+      <figure class="case-figure" data-reveal="rise">
+        <a href="assets/case-deposits/final-form-4x.png" target="_blank" rel="noopener" aria-label="Увеличить изображение финальной формы">
+          <img src="assets/case-deposits/final-form-4x.png" width="1120" height="424" alt="Финальная форма пополнения баланса" loading="lazy" decoding="async">
+        </a>
+      </figure>
+
+      <hr data-reveal>
+
+      <section class="case-results" data-reveal>
+        <h2>Результат</h2>
+        <ul>
+          <li>Проработали поиск и смену валюты, предупреждение о минимальной сумме, подсказки для первого депозита и экран ожидания зачисления. Адаптировали форму для мобильных.</li>
+          <li>В первую неделю после релиза пользователи сделали 63 депозита против 52 неделей ранее (+21%).</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer id="contact" class="case-footer">
+      <nav class="pill" aria-label="Контакты" data-reveal>
+        <a href="https://t.me/nikonovacath" target="_blank" rel="noopener">telegram</a>
+        <a href="https://www.linkedin.com/in/nikonovacath">linkedin</a>
+        <a href="mailto:nikonovacath@gmail.com">email</a>
+      </nav>
+      <a class="signature" href="index.html" data-reveal="soft" style="--d: 120ms">никонова катя</a>
+    </footer>
+  </main>
+</body>
+</html>

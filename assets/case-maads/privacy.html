@@ -1,0 +1,2495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — MAADS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      /* Цвета текста:
+         --text   — основной: заголовки, названия, цифры, плашки;
+         --text-2 — второстепенный: описания и подзаголовки;
+         --text-3 — приглушённый: мелкие подписи, теги, рубрики, пункты списков;
+         на тёмных панелях — белый и --text-inv-2 для второстепенного */
+      --text: #121212;
+      --text-2: #404040;
+      --text-3: #707070;
+      --text-inv-2: #cdcdcd;
+      /* Фоны и заливки */
+      --white: #fff;                        /* карточки и кнопки на светлом, текст на тёмном */
+      --overlay: rgba(18, 18, 18, 0.45);    /* затемнение под панелями (форма, кейс, меню) */
+      --panel: #1a1a1a;                     /* тёмные панели; ховер тёмных кнопок */
+      --fill-hover: #ededea;                /* ховер белых кнопок и ссылок меню на светлом */
+      --fill-soft: rgba(0, 0, 0, 0.04);     /* мягкие плашки на белом (теги и цифры кейсов) */
+      --glass: rgba(255, 255, 255, 0.88);   /* подложка плавающего меню */
+      /* Полупрозрачные кнопки на тёмном */
+      --on-dark: rgba(255, 255, 255, 0.14);
+      --on-dark-hover: rgba(255, 255, 255, 0.24);
+      --on-dark-line: rgba(255, 255, 255, 0.13);   /* тонкий разделитель в футере */
+      /* Акцент */
+      --orange: #ff9153;
+      --orange-soft: #ffac7e;               /* фон выделенного тарифа */
+      --orange-line: #cc8a65;               /* обводка галочек на оранжевом тарифе */
+      /* Обводка блоков и кнопок — одна на всю страницу, сплошным цветом (как у кнопки «Let’s discuss your goals») */
+      --stroke: #d7d7d7;
+      --stroke-hover: #bdbdbd;              /* обводка поля при наведении */
+      --error: #e5484d;                     /* ошибки в форме: обводка поля и подпись */
+      /* Рамка картинок и логотипов + внутреннее свечение */
+      --img-stroke: #8e8e8e;
+      --img-glow: rgba(243, 243, 243, 0.13);
+      /* Тени: подъём карточки при наведении · всплывающий список · внутреннее свечение картинок */
+      --shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --shadow-pop: 0 16px 40px rgba(18, 18, 18, 0.12);
+      --shadow-img: inset 0 0 31.6px 13px var(--img-glow);
+      /* Шкала текста (размер / межстрочный); на мобиле меняется ниже, в @media (max-width: 760px) */
+      /* главный заголовок первого экрана: 91.9px, а на узких экранах (до мобилы) уменьшается по ширине —
+         самая длинная строка «We bring it to the world.» ≈ 10.1em, поэтому делим ширину на 10.2 */
+      --t-display-l: min(91.9px, calc((100vw - 2 * var(--side)) / 10.2));  --t-display-l-lh: calc(var(--t-display-l) * 0.889);
+      --t-display-m: 64.4px;  --t-display-m-lh: 57.3px;   /* заголовок CTA */
+      --t-h2: 40px;    --t-h2-lh: 40px;     /* заголовки блоков */
+      --t-h3: 24px;    --t-h3-lh: 28px;     /* заголовки карточек, вопросов, постов */
+      --t-h4: 20px;    --t-h4-lh: 24px;     /* небольшие заголовки: тарифы, «почему», подписи цифр */
+      --t-lead: 18px;  --t-lead-lh: 24px;   /* подзаголовок первого экрана, подписи шагов */
+      --t-body: 16px;  --t-body-lh: 24px;   /* основной текст */
+      --t-body-s: 14px; --t-body-s-lh: 20px; /* мелкий текст: ответы, списки, подписи */
+      --t-caption: 12px; --t-caption-lh: 18px; /* плашки и теги */
+      --t-btn: 16px;   --t-btn-lh: 22px;    /* большая кнопка */
+      --t-btn-s: 14px; --t-btn-s-lh: 20px;  /* маленькая кнопка */
+      --t-article: 18px; --t-article-lh: 30px; /* Article: текст статей блога — крупнее Body, с просторным межстрочным */
+      --t-field: 16px; --t-field-lh: 24px;  /* текст в полях — 16 на всех экранах (меньше — iPhone увеличивает страницу) */
+      --t-num: 52px;   --t-num-lh: 52px;    /* Number: крупные цифры — статистика, номера шагов */
+      --t-num-s: 36px; --t-num-s-lh: 40px;  /* Number S: цена тарифа, названия платформ */
+      --t-num-xs: 28px; --t-num-xs-lh: 32px; /* Number XS: цена в узких карточках над таблицей тарифов (на всех экранах) */
+      /* Скругления: панели блоков (на мобиле 24) · карточки, картинки, всплывающие панели · кнопки и поля ·
+         маленькие кнопки и плашки · вложенные элементы · чекбоксы · «пилюли» */
+      --r-panel: 40px;
+      --r-card: 24px;
+      --r-control: 16px;
+      --r-control-s: 12px;
+      --r-inner: 10px;
+      --r-check: 6px;
+      --r-pill: 999px;
+      /* Отступы — шкала с шагом 4 (внутри мелких элементов) → 8 → крупнее; других значений в стилях нет.
+         Исключения: поля кнопок 14/24 и 9/16 (держат высоту 52 и 40), нахлёсты (−5, −10, −40) */
+      --s-2: 2px; --s-4: 4px; --s-8: 8px; --s-12: 12px; --s-16: 16px; --s-20: 20px; --s-24: 24px; --s-28: 28px;
+      --s-32: 32px; --s-40: 40px; --s-48: 48px; --s-56: 56px; --s-64: 64px; --s-72: 72px; --s-80: 80px; --s-96: 96px; --s-120: 120px;
+      /* Движение: кривая для всего · мягкая — для смены цвета у кнопок; длительности — пять ступеней */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+      --dur-fast: 0.2s;     /* мелкие состояния: обводка поля, выпадашка, подсказки */
+      --dur-base: 0.3s;     /* наведение, смена цвета */
+      --dur-slow: 0.45s;    /* выезд панелей и шапки, раскрытие, подъём карточек */
+      --dur-xslow: 0.6s;    /* поворот звёздочек, приближение картинок */
+      --dur-reveal: 0.9s;   /* появление при прокрутке (шаг волны 0.08s) */
+      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+      --font-ui: "Geist", system-ui, -apple-system, sans-serif;
+      /* Сетка по ширине. Главное — боковой отступ --side: на десктопе 66px (как у меню первого экрана),
+         на планшете 32px, на мобиле 16px; содержимое никогда не подходит к краю ближе.
+         Ширины ниже — только потолок для больших экранов:
+         --w-wide   — светлые блоки и тарифы (на 1440 как раз поля по 66px);
+         --w-narrow — содержимое тёмных панелей, как в нишах (на 1440 поля по 150px);
+         --w-faq    — список вопросов: строки с текстом до 700px, шире смотрятся пусто */
+      --side: 66px;
+      --w-wide: 1308px;
+      --w-narrow: 1140px;
+      --w-faq: 900px;
+    }
+    @media (max-width: 1100px) { :root { --side: 32px; } }
+    @media (max-width: 760px) {
+      :root {
+        --side: 16px;
+        --r-panel: 24px;
+        --t-display-l: min(calc((100vw - 32px) * 0.158), 68px);   /* на широких «мобильных» экранах не больше, чем сразу после 760 */   /* от ширины экрана, как в макете */
+        --t-display-m: 40px; --t-display-m-lh: 38px;
+        --t-h2: 28px;   --t-h2-lh: 30px;
+        --t-h3: 19px;   --t-h3-lh: 23px;
+        --t-h4: 17px;   --t-h4-lh: 21px;
+        --t-lead: 16px; --t-lead-lh: 24px;
+        --t-body: 15px; --t-body-lh: 22px;
+        --t-article: 17px; --t-article-lh: 28px;
+        --t-num: 40px;   --t-num-lh: 40px;
+        --t-num-s: 28px; --t-num-s-lh: 32px;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* пункты меню — якоря на блоки: прокрутка плавная (если анимации не выключены в системе) */
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+    .display {
+      font-family: var(--font-display);
+      font-variation-settings: "opsz" 14;
+    }
+
+    /* ---------- Типографика ----------
+       Все стили текста страницы. Заголовки — Bricolage Grotesque, остальное — Geist.
+       Размеры — переменные --t-… в :root (на мобиле меняются там же, одним блоком).
+       Трекинг в em, поэтому сам подстраивается под размер: display −6%, заголовки −3%; у Geist (тексты, кнопки) трекинга нет.
+       Вне шкалы оставлены намеренно: логотипы, цифры шагов, крупные цифры статистики и цены, названия платформ */
+    .intro h1,
+    .cta__text h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.06em; }
+    .intro h1 { font-size: var(--t-display-l); line-height: var(--t-display-l-lh); }
+    .cta__text h2 { font-size: var(--t-display-m); line-height: var(--t-display-m-lh); }
+    /* H2 */
+    .approach h2,
+    .row__lead,
+    .niches h2,
+    .cases__head,
+    .cases--v4 h2,
+    .why__head h2,
+    .plans h2,
+    .faq h2,
+    .blog h2,
+    .lead__head h2,
+    .lead__done h2,
+    .case-view h2,
+    .ar__more-head h2,
+    .bl2-head h2,
+    .bl2-feat h2,
+    .bl-grid .is-feat .bcard h3,
+    .mad-cta h2,
+    .mmenu__links a {
+      font-family: var(--font-display); font-size: var(--t-h2); font-weight: 600; line-height: var(--t-h2-lh); letter-spacing: -0.03em;
+    }
+    /* H3 */
+    .step__text,
+    .group__name,
+    .niche__title,
+    .faq__title,
+    .faq__more span,
+    .case-view__cta h3,
+    .legal__body h2,
+    .case4__name,
+    .case4__copy h3,
+    .post h3,
+    .bl2-side h3,
+    .prow h3 {
+      font-family: var(--font-display); font-size: var(--t-h3); font-weight: 600; line-height: var(--t-h3-lh); letter-spacing: -0.03em;
+    }
+    /* H4 */
+    .stat__label,
+    .why__card h3,
+    .nf__code,
+    .ar__rate-text b,
+    .case-view__row dt,
+    .case-view__lead,
+    .plan__name,
+    .plan__sum span,
+    .case4__stats b,
+    .bcard h3,
+    .au-card h3,
+    .bl2-author b {
+      font-family: var(--font-display); font-size: var(--t-h4); font-weight: 600; line-height: var(--t-h4-lh); letter-spacing: -0.03em;
+    }
+    /* Lead */
+    .intro p,
+    .step__label {
+      font-family: var(--font-ui); font-size: var(--t-lead); font-weight: 400; line-height: var(--t-lead-lh); letter-spacing: 0;
+    }
+    /* Body */
+    .platform__text,
+    .chip,
+    .niche__text,
+    .why__head p,
+    .why__card p,
+    .cta__text p,
+    .faq__a p,
+    .lead__head p,
+    .lead__done p,
+    .plans__sub,
+    .bl__head p,
+    .bl__empty p,
+    .bl2-feat p,
+    .nf__text p:not(.nf__code),
+    .case-view__nav b,
+    .legal__body p,
+    .legal__body li,
+    .case-view__row dd,
+    .case-view__cta p,
+    .lead__agree {
+      font-family: var(--font-ui); font-size: var(--t-body); font-weight: 400; line-height: var(--t-body-lh); letter-spacing: 0;
+    }
+    /* Body S */
+    .plan__quarter,
+    .legal__meta,
+    .pc__f,
+    .tip__box,
+    .proto-switch span,
+    .proto-switch button,
+    .post__meta,
+    .au-card p,
+    .au-card span,
+    .bcard__meta,
+    .bcard p,
+    .mad-cta p,
+    .bl2-meta,
+    .bl2-by,
+    .prow p,
+    .prow__date,
+    .bl2-author small,
+    .ar__crumbs,
+    .ar__meta,
+    .ar__share-label,
+    .ar__tip,
+    .ar__rate-text p,
+    .ar__toc a,
+    .lead__err,
+    .case-view__nav small,
+    .case4__copy p,
+    .case4__stats span,
+    .post__cat,
+    .footer__brand p,
+    .footer__bottom {
+      font-family: var(--font-ui); font-size: var(--t-body-s); font-weight: 400; line-height: var(--t-body-s-lh); letter-spacing: 0;
+    }
+    /* Caption */
+    .plan__badge,
+    .case4__tags li {
+      font-family: var(--font-ui); font-size: var(--t-caption); font-weight: 500; line-height: var(--t-caption-lh); letter-spacing: 0;
+    }
+    /* Button L / S */
+    .btn, .blog__btn, .cases .cases__more, .faq__btn, .footer__link {
+      font-family: var(--font-ui); font-size: var(--t-btn); font-weight: 500; line-height: var(--t-btn-lh); letter-spacing: 0;
+    }
+    .nav__link, .plan__btn, .tabs__i {
+      font-family: var(--font-ui); font-size: var(--t-btn-s); font-weight: 500; line-height: var(--t-btn-s-lh); letter-spacing: 0;
+    }
+    /* исключения на мобиле:
+       подписи в плашках цифр кейсов — размером Caption, иначе «average CPC» не влезает в строку;
+       подпись шага — размером Body S: две строки по 20px = высота цифры шага (40px) */
+    @media (max-width: 760px) {
+      .case4__stats span { font-size: var(--t-caption); line-height: 16px; }
+      .step__label { font-size: var(--t-body-s); line-height: var(--t-body-s-lh); }
+    }
+
+    /* ---------- Первый экран: макет 1440×813 ---------- */
+    .hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 700px;
+      overflow: clip;
+    }
+
+    .nav {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      z-index: 2;
+      width: min(var(--w-wide), calc(100% - 2 * var(--side)));
+      padding: var(--s-4) 0;   /* без боковых полей: логотип и кнопка стоят ровно по краям сетки, как блоки ниже */
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--s-8);
+      font-size: 22.648px;
+      font-weight: 600;
+      line-height: 22px;
+      letter-spacing: -0.6795px;
+      text-transform: lowercase;
+    }
+    /* звёздочка логотипа при наведении поворачивается, как на кнопках */
+    .logo img { transition:  transform var(--dur-xslow) var(--ease-out); }
+    .logo:hover img { transform: rotate(90deg); }
+
+    /* Шапка при прокрутке: ушла вместе с первым экраном, а при прокрутке вверх выезжает сверху
+       и закрепляется (класс is-floating, показ — is-shown, ставит скрипт). Подложка — псевдоэлементом:
+       на всю ширину окна, от самого верха, со скруглёнными нижними углами; логотип и кнопка
+       при этом остаются ровно по краям сетки */
+    .js .nav.is-floating,
+    .js .nav.is-floating[data-reveal] {   /* [data-reveal] — чтобы перебить правило появления; без него — шапка блога и статьи */
+      position: fixed;
+      top: 8px;
+      padding: 0;   /* закреплённая шапка ниже обычной: подложка 54px */
+      z-index: 100;
+      translate: 0 calc(-100% - 24px);
+      transition:  translate var(--dur-slow) var(--ease-out);
+    }
+    .js .nav.is-floating.is-shown, .js .nav.is-floating.is-shown[data-reveal] { translate: 0 0; }
+    .nav.is-floating::before {
+      content: "";
+      position: absolute;
+      top: -8px;             /* до верхнего края окна (шапка стоит на 8px ниже) */
+      bottom: -8px;
+      left: 50%;
+      width: 100vw;
+      margin-left: -50vw;
+      z-index: -1;
+      border-radius: 0 0 var(--r-card) var(--r-card);
+      background: var(--glass);   /* белее фона страницы — подложку видно и на светлых блоках */
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .menu { display: flex; gap: var(--s-4); }
+    .nav__link {
+      padding: 9px 16px;
+      border-radius: var(--r-control-s);
+      white-space: nowrap;
+      transition:  background var(--dur-fast);
+    }
+    .nav__link:hover { background: var(--fill-hover); }
+    .nav__link--outline { border: 1px solid var(--stroke); }
+
+    .hero__fade { position: absolute; inset: 0; will-change: opacity, transform; }
+    .intro {
+      position: absolute;
+      top: calc(50% - 210.5px);
+      left: 50%;
+      z-index: 1;
+      width: min(907px, calc(100% - 32px));
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .intro h1 > span { display: block; }
+    .intro h1 > span:last-child { white-space: nowrap; } /* строка со сменой слова не переносится */
+    .intro h1 .m-br { display: none; }   /* перенос перед сменяемым словом — только на мобиле */
+    .intro p {
+      max-width: 380px;   /* три строки: «…technologies / and underserved markets. Strategy first, then / tests in days…» */
+      margin-top: var(--s-32);
+    }
+
+    /* ---------- Перебор слова ----------
+       Пока слово меняется, его буквы на мгновение становятся
+       мерцающими ASCII-символами вперемешку с 3D-звёздочками,
+       потом проявляется новое слово */
+    .swap { white-space: nowrap; }
+    .swap__slot {
+      display: inline-flex;
+      justify-content: center;
+      align-items: baseline;
+      transition:  width var(--dur-base) var(--ease-soft);
+    }
+    .swap__glyph { display: inline-block; animation:  glyph-in var(--dur-fast) ease-out; }
+    @keyframes glyph-in {
+      from { opacity: 0; transform: translateY(0.08em) scale(0.85); }
+    }
+    .swap__measure { position: absolute; visibility: hidden; white-space: pre; }
+    .swap__star {
+      display: inline-block;
+      width: 0.5em;
+      height: 0.5em;
+      vertical-align: 0.04em;
+      background: center / contain no-repeat;
+    }
+
+    /* ---------- Кнопка ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-12);
+      margin-top: var(--s-40);
+      padding: var(--s-16) var(--s-20);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-control);
+      background: var(--white);
+      color: var(--text);
+      white-space: nowrap;
+      /* плавное перетекание цвета в обе стороны */
+      transition:  background-color var(--dur-slow) var(--ease-soft), color var(--dur-slow) var(--ease-soft), border-color var(--dur-slow) var(--ease-soft);
+    }
+    /* у кнопки есть анимация появления (data-reveal) — её transition перебивал переход цвета,
+       поэтому собираем оба в одно правило */
+    .js .btn[data-reveal] {
+      transition:  opacity var(--dur-reveal) var(--ease-out) var(--d, 0s), translate var(--dur-reveal) var(--ease-out) var(--d, 0s), filter var(--dur-reveal) var(--ease-out) var(--d, 0s),
+                  background-color var(--dur-slow) var(--ease-soft) 0s, color var(--dur-slow) var(--ease-soft) 0s, border-color var(--dur-slow) var(--ease-soft) 0s;
+    }
+    .btn img { transition:  transform var(--dur-xslow) var(--ease-out); }
+    .btn:hover { background: var(--panel); color: var(--white); border-color: var(--panel); }
+    .btn:hover img { transform: rotate(90deg); }
+
+    /* ---------- Логотипы партнёров: бегущая строка ---------- */
+    .logos {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 62px;   /* 22px по макету + 40px, на которые заходит тёмная панель */
+      z-index: 1;
+      overflow: hidden;
+      touch-action: pan-y;
+      /* по краям строка мягко растворяется */
+      -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+    .logos__track {
+      display: flex;
+      gap: var(--s-32);
+      width: max-content;
+      opacity: 0.44;   /* на ленте, а не на блоке — у блока прозрачностью управляет появление */
+      will-change: transform;
+    }
+    .logos__set { display: flex; gap: var(--s-32); }
+    .logo-item {
+      flex: none;
+      width: 205px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-item img { scale: 1.2; }   /* логотипы в 1.2 раза крупнее макета — выбрано на прототипе («Logos L») */
+
+    /* ---------- Подход: три шага на тёмной панели ---------- */
+    /* панель заходит на первый экран на 40px — её краешек видно сразу */
+    .approach {
+      position: relative;
+      z-index: 2;
+      margin-top: -40px;
+      padding: var(--s-120) var(--side);
+      border-radius: var(--r-panel);
+      background: var(--panel);
+      color: var(--white);
+    }
+    .approach h2 {
+      width: min(728px, 100%);
+      margin: 0 auto var(--s-40);
+      text-align: center;
+    }
+    .steps {
+      width: min(784px, 100%);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-16);
+    }
+    /* Шаг: слева карточка с текстом, справа фото — карточка заходит на фото на 10px */
+    .step { display: flex; height: 297px; }
+    .step__img {
+      position: relative;
+      flex: none;
+      width: 213px;
+      overflow: hidden;
+      border: 1px solid var(--img-stroke);
+      border-radius: var(--r-card);
+    }
+    .step__img img { width: 100%; height: 100%; object-fit: cover; }
+    .step__img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--shadow-img);
+      pointer-events: none;
+    }
+    .step__card {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-width: 0;
+      margin-right: -10px;
+      padding: var(--s-32) var(--s-40);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .step__head { display: flex; align-items: center; gap: var(--s-16); }
+    .step__num {
+      color: var(--text);
+      font-size: var(--t-num);
+      font-weight: 400;
+      line-height: var(--t-num-lh);
+      letter-spacing: -0.07em;
+    }
+    .step__label {
+      width: 150px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .step__text {
+      width: min(506px, 100%);
+    }
+
+    /* ---------- Платформы и каналы ---------- */
+    .stack {
+      width: min(var(--w-wide), calc(100% - 2 * var(--side)));
+      margin: 0 auto;
+      padding: var(--s-120) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-120);
+      color: var(--text);
+    }
+    .row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--s-48);
+    }
+    .row__lead {
+      width: 437px;
+      flex: none;
+    }
+    .row__body { width: min(670px, 100%); }
+
+    /* Строки платформ: при наведении — оранжевый фон, слева выезжает логотип,
+       после названия появляется стрелка */
+    .platform-list { display: flex; flex-direction: column; gap: var(--s-12); }
+    .platform {
+      display: flex;
+      align-items: center;
+      padding: var(--s-24) var(--s-28);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: var(--white);
+      transition:  background var(--dur-base) var(--ease-out);
+    }
+    .platform:hover, .platform:focus-visible { background: var(--orange); outline: none; }
+    .platform__name {
+      flex: none;
+      width: 283px;
+      display: flex;
+      align-items: center;
+      font-size: var(--t-num-s);
+      font-weight: 600;
+      line-height: var(--t-num-s-lh);
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    .platform__icon {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 0;
+      height: 49px;
+      margin: -4.5px 0;   /* логотип выше строки текста — не даём ему растягивать строку */
+      border-radius: var(--r-control);
+      background: var(--text);
+      opacity: 0;
+      scale: 0.6;
+      overflow: hidden;
+      transition:  width var(--dur-slow) var(--ease-out), margin-right var(--dur-slow) var(--ease-out), opacity var(--dur-base), scale var(--dur-slow) var(--ease-out);
+    }
+    .platform__icon img { flex: none; width: 33px; height: 33px; }
+    .platform:hover .platform__icon, .platform:focus-visible .platform__icon {
+      width: 49px; margin-right: var(--s-20); opacity: 1; scale: 1;
+    }
+    .platform__arrow {
+      flex: none;
+      margin-left: var(--s-12);
+      rotate: 180deg;
+      opacity: 0;
+      translate: 6px -6px;
+      transition:  opacity var(--dur-fast), translate var(--dur-slow) var(--ease-out);
+    }
+    .platform:hover .platform__arrow, .platform:focus-visible .platform__arrow { opacity: 1; translate: 0 0; }
+    .platform__text {
+      flex: 1;
+      min-width: 0;
+      padding-left: 1px;
+      color: var(--text-2);
+    }
+
+    /* Группы каналов: белые карточки, как строки платформ выше — слева название группы, справа плашки */
+    .groups { display: flex; flex-direction: column; gap: var(--s-8); }
+    .group {
+      display: flex;
+      align-items: flex-start;
+      padding: var(--s-24) var(--s-28);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: var(--white);
+    }
+    .group__name {
+      flex: 1;
+      min-width: 0;
+      max-width: 283px;
+    }
+    /* Плашки стоят внахлёст: по горизонтали −4px (каждая следующая лежит поверх предыдущей).
+       Наведённая плашка поднимается наверх, а соседи в её ряду отъезжают сдвигом (translate)
+       на 8px в стороны — получается по 4px зазора. Раскладка при этом не меняется,
+       поэтому плашки не перескакивают на другую строку. Классы ставит скрипт.
+       padding-left у ряда компенсирует нахлёст первой плашки */
+    .chips { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; padding-left: var(--s-4); list-style: none; }
+    .chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin: 0 0 0 -4px;
+      padding: var(--s-4) var(--s-16);   /* высота плашки 34px вместе с обводкой, как в макете */
+      border: 1px solid var(--white);
+      border-radius: var(--r-control-s);
+      background: var(--bg);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .chip:hover { z-index: 1; }
+    .js [data-chips].is-in .chip.is-left { translate: -8px 0; }
+    .js [data-chips].is-in .chip.is-right { translate: 8px 0; }
+
+    /* Появление групп одной волной сверху вниз: название группы →
+       её плашки по одной → название следующей и т. д.
+       Порядковый номер --i каждому элементу выставляет скрипт */
+    .js [data-chips] .group__name,
+    .js [data-chips] .chip {
+      opacity: 0;
+      filter: blur(6px);
+      translate: 0 24px;
+      transition:  opacity var(--dur-reveal) var(--ease-out), translate var(--dur-reveal) var(--ease-out), filter var(--dur-reveal) var(--ease-out);
+      transition-delay: calc(var(--i) * 0.08s);
+    }
+    /* у плашек задержка волны — только для появления, раздвигание при наведении без задержки */
+    .js [data-chips] .chip {
+      transition:  opacity var(--dur-reveal) var(--ease-out) calc(var(--i) * 0.08s),
+                  translate var(--dur-reveal) var(--ease-out) calc(var(--i) * 0.08s),
+                  filter var(--dur-reveal) var(--ease-out) calc(var(--i) * 0.08s);
+    }
+    .js [data-chips].is-in .chip {
+      transition:  opacity var(--dur-reveal) var(--ease-out) calc(var(--i) * 0.08s),
+                  filter var(--dur-reveal) var(--ease-out) calc(var(--i) * 0.08s),
+                  translate var(--dur-base) var(--ease-out) 0s;   /* после появления сдвиг соседей — быстрый и без задержки */
+    }
+    .js [data-chips].is-in .group__name,
+    .js [data-chips].is-in .chip { opacity: 1; filter: none; translate: 0 0; }
+
+    /* ---------- Ниши: тёмная панель, карточки в две колонки ---------- */
+    .niches {
+      position: relative;
+      z-index: 2;
+      padding: var(--s-120) var(--side);
+      border-radius: var(--r-panel);
+      background: var(--panel);
+      color: var(--white);
+    }
+    .niches h2 {
+      width: min(700px, 100%);   /* «That’s who…» уходит на вторую строку */
+      margin: 0 auto var(--s-40);
+      text-align: center;
+    }
+    .niche-grid {
+      width: min(var(--w-narrow), 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-16);
+    }
+    /* Карточка ниши: слева оранжевая плашка с иконкой, справа светлая карточка с текстом,
+       она заходит на плашку на 10px — как в шагах */
+    .niche { display: flex; }
+    .niche__icon {
+      position: relative;
+      flex: none;
+      width: 105px;
+      margin-right: -10px;
+      overflow: hidden;
+      border: 1px solid var(--img-stroke);
+      border-radius: var(--r-card);
+      background: var(--orange);
+    }
+    .niche__icon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--shadow-img);
+      pointer-events: none;
+    }
+    /* Предмет на плашке: у каждого свой размер, поворот и обрезка из макета (переменные в разметке).
+       --x/--y — смещение центра предмета от центра плашки */
+    .niche__float {
+      position: absolute;
+      inset: 0;
+      transform: translate(var(--mx, 0px), var(--my, 0px)) rotate(var(--mr, 0deg)) scale(var(--ms, 1));
+      transition:  transform var(--dur-reveal) var(--ease-out);
+      will-change: transform;
+    }
+    .niche__pic {
+      position: absolute;
+      left: calc(50% + var(--x, 0px));
+      top: calc(50% + var(--y, 0px));
+      width: var(--w);
+      height: var(--h);
+      translate: -50% -50%;
+      rotate: var(--r, 0deg);
+      overflow: hidden;
+    }
+    .niche__pic img { position: absolute; max-width: none; }
+
+    .niche__card {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      padding: var(--s-32) var(--s-40);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;   /* текст прижат к верху карточки */
+      gap: var(--s-8);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: var(--bg);
+    }
+    .niche__title {
+      color: var(--text);
+    }
+    .niche__text {
+      min-height: 96px;   /* 4 строки — карточки в ряду одной высоты, как в макете */
+      color: var(--text-2);
+    }
+
+    /* ---------- Цифры: бегущая строка карточек ----------
+       Карточки стоят внахлёст на 6px; набор продублирован и едет по кругу (скрипт).
+       Мышь у правого края — строка разгоняется вперёд, у левого — едет назад.
+       На тач-экранах скорость одна, но строку можно тянуть пальцем */
+    /* Блок лежит «под» соседями: строка двигается параллаксом внутри своего окошка .stats-window
+       (clip-path обрезает всё, что вне него). Въезжает — строка у верхнего края и на 20% своей
+       высоты прячется под блок ниш; уезжает — так же уходит под блок кейсов (сдвиг считает скрипт).
+       Окошко на 40px заходит под скруглённые углы соседних панелей */
+    .stats-window {
+      position: relative;
+      z-index: 0;
+      height: max(50vh, 380px);   /* не ниже 380px — иначе строка (~240px) не успевает показаться целиком */
+      margin: -40px 0;
+      clip-path: inset(0);
+    }
+    .stats {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      translate: 0 -50%;
+      padding: var(--s-64) 0;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .stats__track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    .stats.is-dragging { cursor: grabbing; }
+    .stats__set { display: flex; }
+    .stat {
+      position: relative;
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: var(--s-16);
+      margin-right: -6px;
+      padding: var(--s-32) var(--s-40);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: var(--white);
+      white-space: nowrap;
+    }
+    .stat__num {
+      color: var(--text);
+      font-size: var(--t-num);
+      font-weight: 600;
+      line-height: var(--t-num-lh);
+      letter-spacing: -0.03em;
+    }
+    .stat__label {
+      color: var(--text);   /* в блоке цифр весь текст основным цветом */
+    }
+
+    /* ---------- Кейсы: общая тёмная панель и кнопка Show more (сетка карточек — ниже, «Кейсы: сетка») ---------- */
+    .cases {
+      position: relative;
+      z-index: 2;
+      padding: var(--s-120) var(--side);
+      border-radius: var(--r-panel);
+      background: var(--panel);
+      color: var(--white);
+    }
+    .cases__inner { width: min(var(--w-narrow), 100%); margin: 0 auto; }
+    .cases__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--s-28);
+    }
+    .cases__head h2 { font: inherit; letter-spacing: inherit; }
+    /* появление кейсов, скрытых до Show more */
+    @keyframes case-in { from { opacity: 0; translate: 0 16px; } }
+    .cases__more {
+      width: 100%;
+      margin-top: var(--s-16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-12);
+      padding: var(--s-16) var(--s-20);
+      border-radius: var(--r-control);
+      background: transparent;
+      color: var(--white);
+      cursor: pointer;
+      transition:  background var(--dur-base), border-color var(--dur-base);
+    }
+    .js .cases__more[data-reveal] {
+      transition:  opacity var(--dur-reveal) var(--ease-out) var(--d, 0s), translate var(--dur-reveal) var(--ease-out) var(--d, 0s), filter var(--dur-reveal) var(--ease-out) var(--d, 0s),
+                  background-color var(--dur-slow) var(--ease-soft) 0s, border-color var(--dur-slow) var(--ease-soft) 0s;
+    }
+
+    /* ---------- Почему подписка ---------- */
+    .why {
+      width: min(var(--w-wide), calc(100% - 2 * var(--side)));
+      margin: 0 auto;
+      /* на десктопе блок занимает 90% высоты экрана, содержимое по центру;
+         если контент выше — блок растёт, отступы не меньше 60px */
+      box-sizing: border-box;
+      min-height: 90vh;
+      padding: var(--s-64) 0;
+      display: grid;
+      grid-template-columns: 560px minmax(0, 1fr);
+      align-content: center;   /* ряд по высоте контента, картинка тянется на всю высоту правой колонки */
+      gap: var(--s-40);
+      color: var(--text);
+    }
+    .why__img {
+      position: relative;
+      flex: none;
+      width: 560px;
+      overflow: hidden;
+      border: 1px solid var(--img-stroke);
+      border-radius: var(--r-card);
+    }
+    .why__img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .why__img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--shadow-img);
+    }
+    .why__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s-24); }
+    .why__head { width: min(720px, 100%); align-self: center; display: flex; flex-direction: column; gap: var(--s-12); text-align: center; }
+
+    .why__head h2 { width: min(464px, 100%); align-self: center; }
+    .why__head p {color: var(--text-2); }
+    .why__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); }
+    .why__card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-8);
+      padding: var(--s-24) var(--s-28);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: var(--white);
+    }
+    .why__card h3 { color: var(--text);}
+    .why__card p { color: var(--text-2);}
+
+    /* ---------- Тарифы ---------- */
+    .plans {
+      position: relative;
+      z-index: 2;
+      padding: var(--s-120) var(--side);
+      border-radius: var(--r-panel);
+      background: var(--panel);
+      color: var(--white);
+    }
+    .plans__sub { margin: calc(var(--s-12) - var(--s-40)) 0 var(--s-40); color: var(--text-inv-2); text-align: center; }   /* подзаголовок: 12 под заголовком, 40 до тарифов */
+    .plans h2 {
+      margin-bottom: var(--s-40);
+      text-align: center;
+    }
+    .plan__name { color: var(--text);}
+    /* плашка «Popular» у Growth Engine — справа на уровне названия, с оранжевым огоньком (Phosphor fire) */
+    .plan__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-8);
+      padding: var(--s-4) var(--s-12) var(--s-4) var(--s-8);
+      border-radius: var(--r-pill);
+      background: var(--white);   /* светлая плашка на оранжевой карточке */
+      color: var(--text);
+    }
+    .plan__badge img { display: block; }
+    .plan__price { display: flex; flex-direction: column; gap: var(--s-4); }
+    .plan__sum { display: flex; align-items: flex-end; gap: var(--s-4); font-weight: 600; }
+    .plan__sum b { font-weight: 600; font-size: var(--t-num-s); line-height: var(--t-num-s-lh); letter-spacing: -0.03em; white-space: nowrap; }
+    .plan__sum span { padding-bottom: var(--s-4);}
+    .plan__quarter { color: var(--text-2);   /* как пункты списка ниже */}
+    .plan__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-12);
+      padding: var(--s-12) var(--s-20);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-control);
+      background: var(--bg);
+      color: var(--text-2);
+      transition:  background-color var(--dur-slow) var(--ease-soft), color var(--dur-slow) var(--ease-soft);
+    }
+    .plan__btn:hover { background: var(--fill-hover); }
+
+    /* «mad together» в заголовке CTA: один раз при появлении буквы
+       проступают из мерцающих ASCII и звёздочек, как слово на первом экране.
+       Настоящая буква стоит невидимой и держит ширину — строка не прыгает */
+    .scramble__slot { position: relative; display: inline-block; }
+    .scramble__slot > .scramble__ch { visibility: hidden; }
+    .scramble__slot > .swap__glyph {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      translate: -50% 0;
+    }
+    .scramble__slot.is-done > .scramble__ch { visibility: visible; animation:  glyph-in var(--dur-fast) ease-out; }
+
+    /* ---------- Финальный CTA ----------
+       По центру крупный заголовок, текст и кнопка; фон — фото (ниже, «Финальный CTA: фото») */
+    .cta {
+      padding: var(--s-120) var(--s-16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--s-40);
+      text-align: center;
+      color: var(--text);
+    }
+    .cta__head { display: flex; flex-direction: column; align-items: center; gap: var(--s-16); }
+    .cta__text { display: flex; flex-direction: column; align-items: center; gap: var(--s-20); }
+    .cta__text h2 {
+      width: min(650px, 100%);
+    }
+    .cta__text p { width: min(384px, 100%); color: var(--text-2);}
+    .cta .btn { margin: 0; justify-content: center; }   /* ширина по тексту */
+
+    /* ---------- FAQ ----------
+       Строки внахлёст на 5px, как кейсы. Закрытая — серая, текст приглушён, справа плюс;
+       открытая — белая, яркая, справа минус, ответ плавно раскрывается. Открыт один вопрос за раз */
+    .faq {
+      position: relative;
+      z-index: 2;
+      padding: var(--s-120) var(--side);   /* ширину содержимого задаёт .faq__inner */
+      border-radius: var(--r-panel);
+      background: var(--panel);
+      color: var(--white);
+    }
+    .faq__inner { width: min(var(--w-faq), 100%); margin: 0 auto; display: flex; flex-direction: column; gap: var(--s-28); }
+    .faq h2 {text-align: center; }
+    .faq__body { display: flex; flex-direction: column; gap: var(--s-24); }
+    .faq__list { display: flex; flex-direction: column; list-style: none; }
+    .faq__item {
+      position: relative;
+      margin-bottom: -5px;
+      border: 1px solid var(--stroke);
+      border-radius: 0;
+      background: var(--white);
+      color: var(--text);
+      transition:  background-color var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out), border-radius var(--dur-base) var(--ease-out);
+    }
+    /* Скругления: по умолчанию строки прямые, скруглён весь список (верх первой и низ последней строки).
+       Открытая или наведённая строка скругляется целиком, а у соседей скругляются углы,
+       которые к ней примыкают, — строка как будто отделяется от списка (как в макете) */
+    .faq__item:first-child { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+    .faq__item:last-child { border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+    .faq__item.is-open { border-radius: var(--r-card); }
+    .faq__item:has(+ .faq__item.is-open) { border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+    .faq__item.is-open + .faq__item { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+    @media (hover: hover) {
+      .faq__item:hover { border-radius: var(--r-card); }
+      .faq__item:has(+ .faq__item:hover) { border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+      .faq__item:hover + .faq__item { border-top-left-radius: 24px; border-top-right-radius: 24px; }
+    }
+    /* строка под курсором приподнимается над соседними, как в кейсах */
+    @media (hover: hover) { .faq__item:hover { z-index: 2; translate: 0 -4px; } }
+    /* пока ни один вопрос не открыт, все строки белые и яркие; открыли — остальные сереют и приглушаются */
+    .faq__list.has-open .faq__item:not(.is-open) { background: var(--bg); }
+    .faq__item:last-child { margin-bottom: 0; }
+    .js .faq__list[data-reveal] { opacity: 1; filter: none; translate: none; transition:  none; }
+    .js .faq__list:not(.is-in) .faq__item { opacity: 0; }
+    .js .faq__list.is-in .faq__item { animation:  rise var(--dur-reveal) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 0.08s); }
+    .faq__item.is-open { z-index: 1; background: var(--white); }
+    .faq__q {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--s-24);
+      padding: var(--s-28) var(--s-40);
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition:  padding-bottom var(--dur-slow) var(--ease-out);
+    }
+    .faq__item.is-open .faq__q { padding-bottom: var(--s-12); }   /* отступ ответа от вопроса */
+    .faq__title {
+      max-width: 700px;
+      transition:  opacity var(--dur-base) var(--ease-out);
+    }
+    .faq__list.has-open .faq__item:not(.is-open) .faq__title,
+    .faq__list.has-open .faq__item:not(.is-open) .faq__icon { opacity: 0.5; }
+    /* наведение, как в кейсах: строка под курсором белая и яркая, остальные сереют и приглушаются
+       (на тач-экранах «залипший» ховер не включаем) */
+    @media (hover: hover) {
+      .faq__list:hover .faq__item:not(:hover) { background: var(--bg); }
+      .faq__list:hover .faq__item:not(:hover) .faq__title,
+      .faq__list:hover .faq__item:not(:hover) .faq__icon,
+      .faq__list:hover .faq__item:not(:hover) .faq__a { opacity: 0.5; }
+      .faq__list:hover .faq__item:hover { background: var(--white); }
+      .faq__list:hover .faq__item:hover .faq__title,
+      .faq__list:hover .faq__item:hover .faq__icon { opacity: 1; }
+    }
+    /* плюс и минус лежат друг на друге: при открытии плюс поворачивается и гаснет, минус проявляется */
+    .faq__icon { position: relative; flex: none; width: 24px; height: 24px; margin-top: var(--s-2); transition:  opacity var(--dur-base); }
+    .faq__icon img { position: absolute; inset: 0; transition:  opacity var(--dur-base), rotate var(--dur-slow) var(--ease-out); }
+    .faq__icon .is-minus { opacity: 0; rotate: -90deg; }
+    .faq__item.is-open .faq__icon .is-plus { opacity: 0; rotate: 90deg; }
+    .faq__item.is-open .faq__icon .is-minus { opacity: 1; rotate: 0deg; }
+    .faq__a {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition:  grid-template-rows var(--dur-slow) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+    }
+    .faq__item.is-open .faq__a { grid-template-rows: 1fr; }
+    .faq__a > div { overflow: hidden; }
+    .faq__a p {
+      max-width: 700px;
+      margin: 0 var(--s-40);
+      padding-bottom: var(--s-28);
+      color: var(--text-2);
+      opacity: 0;
+      transition:  opacity var(--dur-base);
+    }
+    .faq__item.is-open .faq__a p { opacity: 1; transition:  opacity var(--dur-slow) 0.1s; }
+    .faq__more { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-16); margin-top: var(--s-16); }   /* подпись, под ней кнопка формы; от вопросов 24 + 16 = 40 */
+    .faq__more span {white-space: nowrap; }
+    .faq__btn {
+      padding: var(--s-16) var(--s-48);
+      border-radius: var(--r-control);
+      background: var(--on-dark);
+      color: var(--white);
+      white-space: nowrap;
+      transition:  background-color var(--dur-slow) var(--ease-soft);
+    }
+    .faq__btn:hover { background: var(--on-dark-hover); }
+
+    /* ---------- Кейсы: сетка ----------
+       Сетка в две колонки, карточки стыкуются внахлёст на 5px. В карточке: логотип и теги сверху, заголовок с текстом,
+       внизу три плашки с цифрами. Логотипы цветные всегда; под курсором карточка приподнимается
+       и встаёт поверх соседних, после заголовка появляется стрелка */
+    .cases--v4 { padding: var(--s-120) var(--side); }   /* ширину задаёт .cases__inner, как в нишах */
+    .cases--v4 .cases__inner { display: flex; flex-direction: column; gap: var(--s-28); }
+    .cases--v4 h2 {text-align: center; }
+    .cases--v4 .cases__body { display: flex; flex-direction: column; gap: var(--s-16); }
+    .cases--v4 .cases__more { margin-top: 0; border: 0; background: var(--on-dark); }
+    .cases--v4 .cases__more:hover { background: var(--on-dark-hover); }
+    .case4-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12); list-style: none; isolation: isolate; }   /* отступ между карточками — как у тарифов */
+    .case4 {
+      position: relative;
+      z-index: var(--z);
+      padding: var(--s-28) var(--s-40);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-24);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: var(--white);
+      color: var(--text);
+      transition:  translate var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+    }
+    .case4 > * { transition:  opacity var(--dur-base) var(--ease-out); }
+    .case4__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-16); }
+    .case4__logo {
+      position: relative;
+      flex: none;
+      width: 141px;
+      height: 124px;
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: var(--bg);
+      color: var(--bg);   /* цвет «дырок» в svg-логотипах с подложкой — совпадает с плашкой */
+      transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+    }
+    /* наведённая (на таче — активная) карточка: плашка оранжевая, как раньше */
+    @media (hover: hover) { .case4:hover .case4__logo { border-color: var(--img-stroke); background: var(--orange); color: var(--orange); } }
+    @media (hover: none) { .case4.is-active .case4__logo { border-color: var(--img-stroke); background: var(--orange); color: var(--orange); } }
+    .case4__logo img {
+      position: absolute;
+      left: calc(50% - 0.5px);
+      top: calc(50% + 0.5px);
+      width: 246px;
+      height: 123px;
+      max-width: none;
+      translate: -50% -50%;
+      object-fit: cover;
+    }
+    /* логотип клиента (svg): по центру плашки, перекрашен в чёрный; у Ledger vs Trezor — два логотипа столбиком */
+    .case4__logo--mark { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-12); padding: var(--s-16); }
+    .case4__logo--mark img { position: static; width: auto; max-width: 100%; height: auto; max-height: 34px; translate: none; filter: brightness(0); }
+    .case4__logo--mark img + img { max-height: 22px; }
+    .case4__logo--mark svg { flex: none; max-width: 100%; height: auto; }
+    /* логотипы со своей подложкой (BC.GAME, Ledger): подложка и «дырки» — currentColor, цвет плашки */
+    .case4__logo--mark img.is-plate { filter: none; }
+    .case4__name { color: var(--text);}
+    /* ---------- Прототип: старый вид блока кейсов (класс .cases-old на <html>, вариант 1) ----------
+       карточки внахлёст на 5px, плашка логотипа всегда оранжевая, под курсором остальные карточки сереют и приглушаются */
+    .cases-old .case4-list { gap: 0; padding-bottom: 5px; }
+    .cases-old .case4 { margin-bottom: -5px; }
+    .cases-old .case4:nth-child(odd) { margin-right: -5px; }
+    .cases-old .case4__logo { border-color: var(--img-stroke); background: var(--orange); color: var(--orange); }
+    .cases-old .case4__logo::after { opacity: 1; }
+    @media (hover: hover) {
+      .cases-old .case4-list:hover .case4:not(:hover) { background: var(--bg); }
+      .cases-old .case4-list:hover .case4:not(:hover) > * { opacity: 0.5; }
+    }
+    @media (hover: none) {
+      .cases-old .case4-list.has-active .case4:not(.is-active) { background: var(--bg); }
+      .cases-old .case4-list.has-active .case4:not(.is-active) > * { opacity: 0.5; }
+    }
+    @media (max-width: 760px) {
+      .cases-old .case4, .cases-old .case4:nth-child(odd) { margin: 0 0 -5px; }
+      .cases-old .case4:last-child { margin-bottom: 0; }
+    }
+    /* ---------- Прототип: вариант плашек логотипов кейсов (класс .cases-dark на <html>, ?cases=3) ----------
+       Цветные логотипы на тёмной плашке (--panel), как на сайтах самих клиентов; плашка тёмная и под курсором.
+       Цветная версия (.lg-c) есть только у плашек .has-color, у остальных одноцветный логотип становится белым */
+    .case4__logo .lg-c { display: none; }
+    .case4__logo.has-color img.lg-c, .case4__logo.has-color .lg-c {   /* сильнее правил .case4__logo img (в т. ч. мобильных); работает и в панели кейса */
+      position: absolute; left: 50%; top: 50%; width: var(--lw, 70%); height: auto; max-width: none; max-height: none;
+      translate: -50% -50%; filter: none; object-fit: contain;
+    }
+    .cases-dark .has-color .lg-m { display: none; }
+    .cases-dark .has-color img.lg-c { display: block; }
+    .case4__logo .lg-whale { width: 72%; flex-direction: column; align-items: center; gap: 8%; }
+    .cases-dark .has-color .lg-whale { display: flex; }
+    .case4__logo .lg-whale img { position: static; width: 46%; height: auto; max-height: none; translate: none; filter: none; }
+    .case4__logo .lg-whale img.lg-whale__text { width: 100%; }
+    .cases-dark .case4__logo, .cases-dark .case4:hover .case4__logo, .cases-dark .case4.is-active .case4__logo { border-color: var(--panel); background: var(--panel); color: var(--panel); }
+    .cases-dark .case4__logo::after, .cases-dark .case4:hover .case4__logo::after { opacity: 0; }
+    .cases-dark .case4__logo > img:not(.lg-c), .cases-dark .case4__logo--mark > img:not(.lg-c) { filter: brightness(0) invert(1); }
+    .cases-dark .case4__logo svg [fill="black"] { fill: var(--white); }
+    .cases-dark .case4__name { color: var(--white); }
+    .case4__logo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--shadow-img);
+      opacity: 0;
+      transition: opacity var(--dur-base) var(--ease-out);
+    }
+    @media (hover: hover) { .case4:hover .case4__logo::after { opacity: 1; } }
+    @media (hover: none) { .case4.is-active .case4__logo::after { opacity: 1; } }
+    .case4__tags { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-4); list-style: none; }
+    .case4__tags li {
+      padding: var(--s-4) var(--s-12);
+      border-radius: var(--r-control);
+      background: var(--fill-soft);
+      color: var(--text-3);
+      white-space: nowrap;
+    }
+    .case4__copy { display: flex; flex-direction: column; gap: var(--s-8); }
+    .case4__copy h3 { display: flex; align-items: center; gap: var(--s-12);}
+    .case4__arrow { flex: none; rotate: 180deg; opacity: 0; translate: -6px 0; transition:  opacity var(--dur-fast), translate var(--dur-slow) var(--ease-out); }
+    .case4__copy p { color: var(--text-2);}
+    .case4__stats { margin-top: auto; display: flex; gap: var(--s-8); list-style: none; }
+    .case4__stats li { flex: 1; min-width: 0; padding: var(--s-12) var(--s-20); border-radius: var(--r-control); background: var(--fill-soft); overflow-wrap: break-word; }   /* длинные подписи переносятся, а не вылезают за плашку */
+    .case4__stats b { display: block;}
+    .case4__stats span { display: block; margin-top: var(--s-2); color: var(--text-3);}
+    /* появление: карточки выезжают по очереди, а не всем списком сразу.
+       Список только служит «датчиком» появления (data-reveal), сам не анимируется.
+       Анимация, а не transition — чтобы не мешать подъёму карточки при наведении */
+    .js .case4-list[data-reveal] { opacity: 1; filter: none; translate: none; transition:  none; }
+    .js .case4-list:not(.is-in) .case4 { opacity: 0; }
+    .js .case4-list.is-in .case4 { animation:  rise var(--dur-reveal) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 0.08s); }
+    @media (prefers-reduced-motion: reduce) { .js .case4-list.is-in .case4 { animation:  none; } }
+    .case4.is-extra { display: none; }
+    /* Прототип ?tags=niche: ниша с 3D-иконкой над заголовком, категории работ — вкладками над кейсами */
+    .case4__niche { display: none; }
+    .tags-n .case4__tags { display: none; }
+    /* категории работ — вкладками над кейсами (компонент фильтра из блога) */
+    .cases .case4__filter { display: none; align-self: center; max-width: 100%; }
+    .tags-n .cases .case4__filter { display: flex; }
+    .cases--v4.is-filtered .case4.is-extra { display: flex; }
+    .cases--v4.is-filtered .case4.is-out { display: none; }
+    .cases--v4.is-filtered .cases__more { display: none; }
+    .cases .case4__filter { overflow-x: auto; scrollbar-width: none; }
+    .tags-n .case4__niche { display: flex; align-items: center; gap: var(--s-8); color: var(--text-2); font-family: var(--font-ui); font-size: var(--t-body-s); line-height: var(--t-body-s-lh); }
+    .case4__niche img { display: block; width: auto; height: 26px; }
+    .tags-n .case4__top + .case4__copy { margin-top: calc(var(--s-4) * -1); }   /* логотип → ниша: 20 вместо 24 */
+    /* открытый кейс: категория — тегом справа сверху, ниша с иконкой — над заголовком */
+    .tags-n .case-view .case4__tags { display: flex; }
+    .case-view .case4__niche { margin-top: var(--s-32); }
+    .tags-n .case-view .case4__niche + h2 { margin-top: var(--s-8); }
+    .cases--v4.is-open .case4.is-extra { display: flex; animation:  rise var(--dur-reveal) var(--ease-out) backwards; animation-delay: calc(var(--n) * 0.08s); }
+    /* под курсором карточка приподнимается, появляется стрелка, плашка логотипа оранжевая; остальные не приглушаются */
+    @media (hover: hover) {
+      .case4:hover { z-index: 50; translate: 0 -4px; }
+      .case4:hover .case4__arrow { opacity: 1; translate: 0 0; }
+    }
+    /* тач-экраны: «наведённой» считается карточка у центра экрана (класс ставит скрипт) */
+    @media (hover: none) {
+      .case4.is-active { z-index: 50; translate: 0 -4px; }
+      .case4.is-active .case4__arrow { opacity: 1; translate: 0 0; }
+    }
+
+    /* ---------- Блог «Industry insights» ----------
+       Три статьи в ряд: картинка, рубрика, заголовок. Под курсором карточка приподнимается, получает белую подложку
+       с обводкой, углы картинки становятся мягче (20 → 10px), а сама картинка чуть приближается */
+    .blog {
+      width: min(var(--w-wide), calc(100% - 2 * var(--side)));
+      margin: 0 auto;
+      padding: var(--s-120) 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--s-32);
+      color: var(--text);
+    }
+    .blog__main { width: 100%; }
+    .blog__head { flex-wrap: wrap; }   /* шапка как у «More articles»: заголовок слева, кнопка справа, до статей 24 */
+    /* мобила (главная и «More articles» в статье): три статьи, кнопка «Go to blog» по центру под ними (шапка «раскрывается» в общий столбик, кнопка уходит в конец) */
+    @media (max-width: 760px) {
+      .blog__main, .ar__more--rel { display: flex; flex-direction: column; gap: var(--s-24); }
+      .blog .blog__head, .ar__more--rel .blog__head { display: contents; }   /* сильнее .ar__more-head (он ниже в стилях) */
+      .blog .blog__head .blog__btn, .ar__more--rel .blog__head .blog__btn { order: 1; align-self: center; }
+      .blog .bl-grid > li:nth-child(n + 4), .ar__more--rel .bl-grid > li:nth-child(n + 4) { display: none; }
+    }
+    .blog__list { margin: 0 -21px; display: grid;   /* картинки по краю сетки: поле карточки 20px + обводка 1px уходят наружу */ grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+    .post {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-16);
+      padding: var(--s-20);
+      border: 1px solid transparent;
+      border-radius: var(--r-card);
+      transition:  background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out);
+    }
+    .post__img {
+      position: relative;
+      height: 197px;
+      overflow: hidden;
+      border: 1px solid var(--img-stroke);
+      border-radius: var(--r-card);
+      background: var(--orange);
+      transition:  border-radius var(--dur-base) var(--ease-out);
+    }
+    .post__img img {
+      position: absolute;
+      left: calc(50% - 0.33px);
+      top: calc(50% + 0.5px);
+      width: 468px;
+      height: 200px;
+      max-width: none;
+      translate: -50% -50%;
+      object-fit: cover;
+      transition:  scale var(--dur-xslow) var(--ease-out);
+    }
+    .post__img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: var(--shadow-img);
+    }
+    .post__text { display: flex; flex-direction: column; gap: var(--s-8); }
+    .post__cat { color: var(--text-3);}
+
+    @media (hover: hover) {
+      .post:hover { border-color: var(--stroke); background: var(--white); translate: 0 -4px; }
+      .post:hover .post__img { border-radius: var(--r-inner); }
+      .post:hover .post__img img { scale: 1.04; }
+    }
+    .blog__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-12);
+      padding: var(--s-16) var(--s-20);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-control);
+      background: var(--white);
+      color: var(--text);
+      transition:  background-color var(--dur-slow) var(--ease-soft);
+    }
+    .blog__btn img { rotate: 180deg; transition:  translate var(--dur-slow) var(--ease-out); }
+    .blog__btn:hover { background: var(--fill-hover); }
+    .blog__btn:hover img { translate: 3px 0; }
+
+    /* ---------- Футер ----------
+       Тёмная панель со скруглением сверху: слева логотип и подпись, справа контакты-кнопки,
+       ниже тонкая линия и строка с копирайтом, ссылками и адресом */
+    .footer {
+      position: relative;
+      z-index: 2;
+      margin-top: var(--s-12);
+      padding: var(--s-72) max(var(--side), calc((100% - var(--w-wide)) / 2)) var(--s-32);   /* содержимое по сетке --w-wide */
+      border-radius: var(--r-panel) var(--r-panel) 0 0;
+      background: var(--panel);
+      color: var(--white);
+    }
+    .footer__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-40); min-height: 247px; }
+    /* чуть выше на 6px: верх звёздочки и низ подписи встают вровень с верхом и низом кнопок справа */
+    .footer__brand { margin-top: -6px; display: flex; flex-direction: column; gap: var(--s-12); }
+    .footer__logo { display: flex; align-items: center; gap: var(--s-12); }
+    .footer__logo span {
+      color: var(--white);
+      font-size: 67.897px;
+      font-weight: 600;
+      line-height: 65.954px;
+      letter-spacing: -2.0369px;
+      text-transform: lowercase;
+    }
+    .footer__brand p { width: 280px; color: var(--text-inv-2);}
+    .footer__links { width: 503px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-12); }
+    .footer__link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-12);
+      padding: var(--s-12) var(--s-20);
+      border-radius: var(--r-control);
+      background: var(--on-dark);
+      color: var(--white);
+      white-space: nowrap;
+      transition:  background-color var(--dur-slow) var(--ease-soft);
+    }
+    .footer__link:hover { background: var(--on-dark-hover); }
+    .footer__icon { position: relative; flex: none; width: 22px; height: 22px; }   /* иконки в больших кнопках — 22px, как строка текста */
+    .footer__icon img { position: absolute; }
+    .footer__link--cta { background: var(--white); color: var(--text); }
+    .footer__link--cta:hover { background: var(--fill-hover); }
+    .footer__link--cta img { transition:  transform var(--dur-xslow) var(--ease-out); }
+    .footer__link--cta:hover img { transform: rotate(90deg); }
+    .footer__bottom {
+      margin-top: var(--s-32);
+      padding-top: var(--s-32);
+      border-top: 1px solid var(--on-dark-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-24);
+      color: var(--text-inv-2);
+    }
+    /* копирайт и ссылки стоят с одинаковым шагом */
+    .footer__legal { display: flex; align-items: center; gap: var(--s-24); }
+    .footer__legal nav { display: flex; gap: var(--s-24); }
+    .footer__legal a { transition:  color var(--dur-base); }
+    .footer__legal a:hover { color: var(--white); }
+
+    /* ---------- Финальный CTA: фото ----------
+       Фото на всю ширину без скруглений; блок лежит под соседними панелями (тарифы сверху, FAQ снизу) —
+       заходит под их скруглённые углы на 40px, поэтому вертикальных зазоров нет.
+       По краям фото «смазано» движением, в центре резкое — шейдер из макета (Street motion),
+       перенесён на WebGL и рисуется на canvas поверх фото. Если WebGL недоступен, остаётся обычное фото */
+    .cta--photo {
+      position: relative;
+      z-index: 0;
+      overflow: hidden;
+      margin: -40px 0;
+      padding: 200px var(--s-72);   /* видимые 160px сверху и снизу + 40px, спрятанные под соседями */
+      background: var(--bg);
+      color: var(--white);
+    }
+    /* фото больше блока: запас по высоте уходит на параллакс всего содержимого (сдвиг считает скрипт, --py на блоке) */
+    .cta__bg {
+      position: absolute;
+      left: calc(50% - 21px);
+      top: 50%;
+      width: 2100px;    /* пропорции фото те же (1820×780 в макете), чуть крупнее — чтобы хватало запаса на параллакс */
+      height: 900px;
+      translate: -50% calc(-50% + var(--py, 0px));
+      pointer-events: none;
+      will-change: translate;
+    }
+    .cta__bg img, .cta__bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cta__bg canvas { opacity: 0; transition:  opacity var(--dur-slow); }
+    .cta__bg.is-ready canvas { opacity: 1; }
+    /* текст с кнопкой едут вместе с фото (тот же --py), поэтому фото относительно текста не сдвигается */
+    .cta__move { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s-40); translate: 0 var(--py, 0px); will-change: translate; }
+    .cta--photo .cta__text p { color: var(--white); }
+    .btn--black { background: var(--text); border-color: transparent; color: var(--white); }
+    .btn--black:hover { background: var(--panel); border-color: transparent; color: var(--white); }
+    /* ---------- Кнопки: два размера на всю страницу ----------
+       Большая — 52px: поля 14/24, Geist 500 16/22, скругление 16, иконка 22px и текст через 12px.
+       Маленькая — 40px: поля 9/16, Geist 500 14/20, скругление 12.
+       Обводка 1px есть у всех кнопок — у кнопок без видимой обводки она прозрачная,
+       поэтому кнопки с обводкой и без одной высоты. Цвета (варианты) задаются в самих блоках */
+    .btn, .blog__btn, .cases .cases__more, .faq__btn, .footer__link {
+      padding: 14px 24px;
+      border-width: 1px;
+      border-style: solid;
+      border-radius: var(--r-control);
+      gap: var(--s-12);
+    }
+    .cases .cases__more, .faq__btn, .footer__link { border-color: transparent; }
+    .cases .cases__more:hover { border-color: transparent; }
+    .nav__link, .plan__btn {
+      padding: 9px 16px;
+      border-width: 1px;
+      border-style: solid;
+      border-radius: var(--r-control-s);
+    }
+    .nav__link { border-color: transparent; }
+    .nav__link--outline { border-color: var(--stroke); }
+
+    /* ---------- Появление при прокрутке ----------
+       ЕДИНОЕ ПРАВИЛО для всей страницы: элемент поднимается на 24px, проявляется и выходит из лёгкого
+       размытия за 0.9s; в списках элементы идут волной с шагом 0.08s (--d или --i × 0.08s).
+       Там, где у элемента есть свой transition (ховер), появление сделано анимацией rise — тот же рисунок */
+    .js [data-reveal] {
+      opacity: 0;
+      filter: blur(6px);
+      translate: 0 24px;
+      transition:  opacity var(--dur-reveal) var(--ease-out), translate var(--dur-reveal) var(--ease-out), filter var(--dur-reveal) var(--ease-out);
+      transition-delay: var(--d, 0s);
+    }
+    @keyframes rise { from { opacity: 0; translate: 0 24px; filter: blur(6px); } }
+    .js [data-reveal].is-in { opacity: 1; filter: none; translate: 0 0; }
+    /* Строки заголовка выезжают из-под маски */
+    .line { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .line > span { display: block; }
+    .js .line > span { transform: translateY(110%); transition:  transform var(--dur-reveal) var(--ease-out); transition-delay: var(--d, 0s); }
+    .js .is-in .line > span { transform: none; }
+    .js [data-reveal] .line > span { transform: none; transition:  none; }   /* маску строк не используем — общее появление */
+    /* ---------- Появление шагов ----------
+       Шаг появляется одним блоком: проявляется, чуть поднимается и выходит из размытия,
+       фото внутри при этом плавно отдаляется. Шаги идут лесенкой (--d) */
+    /* шаги — по общему правилу, без отдельного приближения фото */
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .faq__list.is-in .faq__item { animation:  none; }
+      .js [data-reveal], .js .line > span, .js .step, .js .step__img img,
+      .js [data-chips] .group__name, .js [data-chips] .chip { transition:  none; }
+    }
+
+    /* ---------- Узкие экраны ---------- */
+    @media (max-width: 1300px) {
+      .case4__stats li { padding: var(--s-12) var(--s-16); }   /* на средних экранах плашки узкие — поля поменьше */
+    }
+    @media (max-width: 1100px) {
+      .blog__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer__top { flex-direction: column; min-height: 0; }
+      .footer__links { justify-content: flex-start; }
+      .why { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: var(--s-120) 0; }
+      .why__img { width: 100%; height: 422px; }
+      .niche-grid { grid-template-columns: 1fr; width: min(563px, 100%); }
+      .row { flex-direction: column; gap: var(--s-32); }
+      .row__lead { width: auto; max-width: 560px; }
+      .row__body { width: 100%; }
+    }
+    @media (max-width: 760px) {
+      .menu { display: none; }
+      /* Первый экран на мобиле — по макету (Figma 7498:2206, кадр 360×813) */
+      .hero { min-height: 0; height: 100vh; height: 100svh; }
+      .intro { top: calc(50% - 213.5px); }
+      /* четыре строки: «You build» / «the future.» / «We bring it» / «to market.»;
+         размер — от ширины экрана, как в макете (51.8px при ширине 360) */
+
+      .intro h1 > span:first-child { white-space: nowrap; }
+      .intro h1 .m-br { display: inline; }
+      .intro p { max-width: 270px; margin-top: var(--s-16);}
+      .btn { margin-top: var(--s-32); }
+      .logos { bottom: 16px; }   /* 12px над выглядывающим на 4px тёмным блоком, как в макете */
+      .logos__track, .logos__set { gap: var(--s-4); }
+      .logo-item { width: 148px; height: 68px; }
+      .logo-item img { scale: 0.88; }
+      /* тёмный блок выглядывает снизу всего на 4px.
+         В Safari нижняя панель полупрозрачная и плавает поверх страницы — под ней блок тоже просвечивает */
+      .approach { margin-top: -4px; padding: var(--s-96) var(--s-16); border-radius: var(--r-panel); }
+
+      /* шаг на мобиле: та же раскладка, что на десктопе — карточка слева, фото справа узкой полосой */
+      .step { height: auto; min-height: 290px; }
+      .step__img { width: 35%; }
+      .step__card { margin-right: -8px; padding: var(--s-24) var(--s-20); gap: var(--s-40); border-radius: var(--r-card); }
+      .step__head { align-items: flex-start; gap: var(--s-12); }
+      .step__label { width: auto;}
+      .step__text { width: auto;}
+      .stack { padding: var(--s-96) 0; gap: var(--s-96); }
+
+      .platform { flex-direction: column; align-items: flex-start; gap: 0; padding: var(--s-16) var(--s-20); }   /* текст ближе к названию */
+      .platform__name { width: auto;  }
+      /* на мобиле наведения нет — логотип и стрелка видны сразу */
+      .platform__icon { width: 40px; height: 40px; margin: 0 var(--s-16) 0 0; border-radius: var(--r-control-s); opacity: 1; scale: 1; }
+      .platform__icon img { width: 27px; height: 27px; }
+      .platform .platform__arrow { display: block; width: 24px; height: 24px; opacity: 1; translate: 0 0; }
+      .platform:hover .platform__icon { width: 40px; margin-right: var(--s-16); }
+      .platform__text { padding-left: var(--s-56);}   /* 40 логотип + 14 отступ — текст под названием */
+      .chip { padding: var(--s-4) var(--s-12);}
+      .stats { padding: var(--s-40) 0; }
+      .stats-window { height: max(40vh, 300px); margin: -28px 0; }
+      .stat { gap: var(--s-12); padding: var(--s-24) var(--s-28); }
+
+      .cases { padding: var(--s-96) var(--s-16); border-radius: var(--r-panel); }
+
+      /* кейс на мобиле: плашка с логотипом слева от текста */
+      .why { gap: var(--s-32); padding: var(--s-96) 0; }
+      .why__img { width: 100%; height: 260px; }
+
+      /* карточки преимуществ — горизонтальной лентой с прокруткой пальцем, карточка ~78% ширины экрана;
+         лента идёт от края до края экрана, первая карточка стоит по боковому отступу */
+      .why__grid {
+        display: flex;
+        gap: var(--s-12);
+        margin: 0 calc(-1 * var(--side)) -24px;
+        padding: 0 var(--side) var(--s-24);   /* запас под карточки, пока они «въезжают» на 24px снизу, — лента не становится выше себя */
+        overflow-x: auto;
+        overflow-y: hidden;   /* только вбок: иначе, пока карточки «въезжают» снизу, ленту можно прокрутить внутри по вертикали */
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 var(--side);
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .why__grid::-webkit-scrollbar { display: none; }
+      .why__card { flex: 0 0 78%; scroll-snap-align: start; }
+      .why__card { padding: var(--s-20); }
+
+      .plans { padding: var(--s-96) var(--s-16); border-radius: var(--r-panel); }
+      .blog { padding: var(--s-96) 0; gap: var(--s-24); }
+
+      .blog__list { margin: 0; grid-template-columns: 1fr; gap: var(--s-40); }   /* статьи отчётливо разделены — видно, где чья картинка */
+      .post { padding: 0; gap: var(--s-16); border: 0; }
+      .post__img { height: 180px; }
+
+      .footer { padding: var(--s-48) var(--s-16) var(--s-24); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+      /* на мобиле футер выровнен по центру */
+      .footer__top { flex-direction: column; align-items: center; gap: var(--s-32); min-height: 0; text-align: center; }
+      .footer__brand { align-items: center; }
+      .footer__logo img { width: 40px; height: 40px; }
+      .footer__logo span { font-size: 52px; line-height: 52px; }
+      .footer__links { width: 100%; justify-content: center; gap: var(--s-8); }
+      .footer__bottom { flex-direction: column; align-items: center; gap: var(--s-16); margin-top: var(--s-40); padding-top: var(--s-24); text-align: center; }
+      .footer__legal { flex-direction: column; align-items: center; gap: var(--s-12); }
+      .footer__bottom > p { white-space: normal; }
+      .cases--v4 { padding: var(--s-96) var(--s-16); border-radius: var(--r-panel); }
+
+      .case4-list { grid-template-columns: 1fr; }
+      .case4 { padding: var(--s-20) var(--s-16); gap: var(--s-16); }
+      .case4__logo { width: 96px; height: 84px; border-radius: var(--r-control); }
+      .case4__logo:not(.case4__logo--mark) img { width: 168px; height: 84px; }
+      .case4__logo--mark { padding: var(--s-12); gap: var(--s-8); }
+      .case4__logo--mark img { max-height: 26px; }
+      .case4__logo--mark img + img { max-height: 16px; }
+
+      .case4__copy h3 {gap: var(--s-8); }
+      .case4__arrow { width: 20px; height: 20px; }
+
+      .case4__stats { gap: var(--s-8); }
+      .case4__stats li { padding: var(--s-8) var(--s-12); }
+
+      .cta { padding: var(--s-96) var(--s-16); gap: var(--s-32); }
+      /* на мобиле видимая часть — 80% высоты экрана (+20px сверху и снизу прячутся под соседями), текст по центру */
+      .cta--photo { margin: -20px 0; padding: 116px 16px; justify-content: center; min-height: calc(80vh + 40px); min-height: calc(80svh + 40px); }
+      .cta__bg { left: 0; top: -15%; width: 100%; height: 130%; translate: 0 var(--py, 0px); }
+
+      .faq { padding: var(--s-96) var(--s-16); border-radius: var(--r-panel); }
+
+      .faq__q { padding: var(--s-20) var(--s-16); gap: var(--s-16); }
+
+      .faq__icon { margin-top: -1px; }
+      .faq__a p { margin: 0 var(--s-16); padding-bottom: var(--s-20); }
+      .faq__more { margin-top: var(--s-8); }
+
+      .plans h2 { margin-bottom: var(--s-28);}
+      .plans__sub { margin: calc(var(--s-12) - var(--s-28)) 0 var(--s-28); }
+      .niches { padding: var(--s-96) var(--s-16); border-radius: var(--r-panel); }
+
+      .niche-grid { grid-template-columns: 1fr; }
+      .niche__icon { width: 84px; }
+      .niche__card { padding: var(--s-24); }
+      .niche__text { min-height: 0;}
+
+      .group { flex-direction: column; gap: var(--s-12); padding: var(--s-20); }
+      .group__name { max-width: none;}
+      .group__name .d-br { display: none; }   /* на мобиле название группы в одну строку */
+    }    /* ---------- Форма заявки: панель выезжает справа (кнопки с data-lead) ----------
+       Десктоп — панель 560px с отступом 8px от краёв экрана и скруглением 24; мобила — на весь экран.
+       Поля 52px высотой (как большая кнопка), обводка --stroke, текст Body; кнопка отправки — чёрная большая */
+    .lead { position: fixed; inset: 0; z-index: 300; visibility: hidden; transition:  visibility 0s var(--dur-slow); }
+    .lead.is-open { visibility: visible; transition:  none; }
+    .lead__overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--overlay);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition:  opacity var(--dur-slow) var(--ease-out);
+    }
+    .lead.is-open .lead__overlay { opacity: 1; }
+    .lead__panel {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      bottom: 8px;
+      width: min(560px, calc(100% - 16px));
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: var(--s-56) var(--s-48) var(--s-40);
+      border-radius: var(--r-card);
+      background: var(--bg);
+      translate: calc(100% + 16px) 0;
+      transition:  translate var(--dur-slow) var(--ease-out);
+    }
+    .lead.is-open .lead__panel { translate: 0 0; }
+    .lead__panel:focus { outline: none; }
+    /* содержимое появляется волной по общему правилу (rise: 24px + размытие, 0.9s, шаг 0.08s),
+       начинает, пока панель ещё доезжает; после отправки так же появляется благодарность */
+    .lead.is-open .lead__panel [style*="--i"] { animation:  rise var(--dur-reveal) var(--ease-out) backwards; animation-delay: calc(0.15s + var(--i) * 0.08s); }
+    .lead.is-sent .lead__done [style*="--i"] { animation-delay: calc(var(--i) * 0.08s); }
+    .lead__close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-control-s);
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+      transition:  background-color var(--dur-base);
+    }
+    .lead__close:hover { background: var(--fill-hover); }
+    .lead__head { display: flex; flex-direction: column; gap: var(--s-12); margin-bottom: var(--s-32); padding-right: var(--s-32); }
+    .lead__head p { color: var(--text-2); }
+    .lead__form { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--s-12); }   /* start — соседнее поле не растягивается, когда под полем подпись ошибки */
+    .lead__f { display: flex; flex-direction: column; min-width: 0; }
+    /* подпись ошибки под полем: выезжает мягко, поля ниже сдвигаются */
+    .lead__err {
+      max-height: 0;
+      margin-top: 0;
+      padding-left: var(--s-16);
+      overflow: hidden;
+      opacity: 0;
+      color: var(--error);
+      transition:  max-height var(--dur-base) var(--ease-out), margin-top var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+    }
+    .lead__f.is-error .lead__err { max-height: 40px; margin-top: var(--s-4); opacity: 1; }
+    .lead__agree + .lead__err { padding-left: 36px; }   /* под текстом, а не под квадратиком */
+    .lead__form .is-wide { grid-column: 1 / -1; }
+    .field {
+      width: 100%;
+      min-width: 0;
+      height: 52px;
+      padding: 0 var(--s-16);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-control);
+      background: var(--white);
+      color: var(--text);
+      font: 400 var(--t-field)/var(--t-field-lh) var(--font-ui);
+      outline: none;
+      transition:  border-color var(--dur-fast);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field::placeholder { color: var(--text-3); opacity: 1; }
+    .field:hover { border-color: var(--stroke-hover); }
+    .field:focus { border-color: var(--text); }
+    .lead__f.is-error .field { border-color: var(--error); }
+    /* выпадашка «How did you hear about us?»: кнопка как поле + список под ней.
+       Список — белая карточка с обводкой и тенью, пункт под курсором подсвечен, выбранный — с галочкой */
+    .dd { position: relative; z-index: 5; }
+    .dd__btn { display: flex; align-items: center; padding-right: var(--s-48); text-align: left; cursor: pointer; }
+    .dd__btn::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 20px;
+      height: 20px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='%23707070' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat;
+      transition:  rotate var(--dur-base) var(--ease-out);
+    }
+    .dd.is-open .dd__btn::after { rotate: 180deg; }
+    .dd.is-open .dd__btn { border-color: var(--text); }
+    .dd__value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dd:not(.has-value) .dd__value { color: var(--text-3); }
+    .dd__list {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+      padding: var(--s-8);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-control);
+      background: var(--white);
+      box-shadow: var(--shadow-pop);
+      list-style: none;
+      outline: none;
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 -6px;
+      transition:  opacity var(--dur-fast) var(--ease-out), translate var(--dur-fast) var(--ease-out), visibility 0s var(--dur-fast);
+    }
+    .dd.is-open .dd__list { opacity: 1; visibility: visible; translate: 0 0; transition:  opacity var(--dur-fast) var(--ease-out), translate var(--dur-fast) var(--ease-out); }
+    .dd__list li {
+      padding: var(--s-12) var(--s-40) var(--s-12) var(--s-12);
+      border-radius: var(--r-inner);
+      color: var(--text);
+      font: 400 var(--t-field)/var(--t-field-lh) var(--font-ui);
+      cursor: pointer;
+      transition:  background-color var(--dur-fast);
+    }
+    .dd__list li.is-active { background-color: var(--fill-hover); }
+    .dd__list li[aria-selected="true"] { font-weight: 500; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none'%3E%3Cpath d='m4 9.3 3.2 3.2L14 5.7' stroke='%23121212' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-position: right 12px center; background-size: 18px; background-repeat: no-repeat; }
+    textarea.field { height: 140px; padding: 14px var(--s-16); resize: vertical; }   /* 14 сверху — текст на уровне однострочных полей */
+    .lead__agree { display: flex; align-items: center; gap: var(--s-12); margin-top: var(--s-8); width: fit-content; color: var(--text-2); cursor: pointer; }
+    .lead__agree a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .lead__agree input {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-check);
+      background: var(--white);
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+      transition:  background-color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .lead__agree input:checked {
+      border-color: var(--text);
+      background: var(--text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Cpath d='m3 7.2 2.6 2.6L11 4.4' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+    }
+    .lead__f.is-error .lead__agree input { border-color: var(--error); }
+    .lead__form .btn { width: 100%; margin: var(--s-16) 0 0; justify-content: center; }
+    .lead__done { display: none; flex-direction: column; align-items: flex-start; gap: var(--s-12); margin: auto 0; }   /* по центру панели по высоте */
+    .lead__done p { color: var(--text-2); }
+    .lead.is-sent .lead__form, .lead.is-sent .lead__head { display: none; }
+    .lead__done .btn { margin: var(--s-16) 0 0; }
+    .lead.is-sent .lead__done { display: flex; }
+    @media (max-width: 760px) {
+      .lead__panel { top: 0; right: 0; bottom: 0; width: 100%; padding: var(--s-64) var(--s-16) var(--s-32); border-radius: 0; translate: 100% 0; }
+      .lead__close { top: 12px; right: 12px; }
+      .lead__head { margin-bottom: var(--s-24); padding-right: 0; }
+      .lead__form { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .lead__panel, .lead__overlay { transition:  none; } .lead.is-open .lead__panel [style*="--i"] { animation:  none; } }
+    html.lead-lock { overflow: hidden; }
+    /* ---------- Тарифы: карточки как у Dropbox ----------
+       Четыре карточки: название, цена, кнопка; ниже в каждой одни и те же пункты с иконками
+       в одном порядке (строка = одна тема во всех тарифах): сначала то, что есть у всех, ниже — чего нет у младших тарифов (там серым) */
+    .pcards { display: grid; width: min(var(--w-wide), 100%); margin: 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto repeat(11, auto); column-gap: var(--s-12); row-gap: 0; }
+    /* строки выровнены между карточками: карточка и список — subgrid по 11 строкам общей сетки (шапка + 10 пунктов) */
+    .pc__card { display: grid; grid-row: span 12; grid-template-rows: subgrid; row-gap: 0; padding: var(--s-24) var(--s-20); border-radius: var(--r-card); background: var(--white); color: var(--text); }
+    .pc__card.is-accent { background: var(--orange-soft); }
+    /* при наведении карточка приподнимается; transform, а не translate — translate занят появлением */
+    .pc__card { transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out); }
+    @media (hover: hover) { .pc__card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lift); } }
+    .pc__head { display: flex; flex-direction: column; gap: var(--s-8); padding-bottom: var(--s-20); }   /* название → цена 8; кнопка → пункты: 20 + 4 = 24 */
+    .pc__head .plan__btn { margin-top: var(--s-8); }   /* цена → кнопка: 8 + 8 = 16 */
+    .pc__name { display: flex; align-items: center; justify-content: space-between; gap: var(--s-8); }
+    .pc__name .plan__badge { margin: calc(-1 * var(--s-4)) 0; }   /* плашка справа от названия и не раздвигает строку */
+    .pc__card.is-accent .plan__quarter { color: var(--text); }
+    .pc__card.is-accent .plan__btn { border-color: transparent; background: var(--text); color: var(--white); }
+    .pc__card.is-accent .plan__btn:hover { background: var(--panel); }
+    .pc__list { display: grid; grid-row: span 11; grid-template-rows: subgrid; row-gap: var(--s-2); list-style: none; }   /* 2 + поля пунктов 4 + 4 = 10 между пунктами */
+    .pc__f { display: flex; align-items: flex-start; gap: var(--s-12); padding: var(--s-4) 0; color: var(--text-2); }   /* 4 + 4 = 8 */
+    .pc__card.is-accent .pc__f { color: var(--text); }
+    .pc__f svg { flex: none; color: var(--text); }
+    /* подсказка в пункте тарифа: слово подчёркнуто пунктиром, по наведению (или фокусу/тапу) над пунктом всплывает пояснение.
+       Подсказка привязана к пункту целиком (ширина пункта без иконки), чтобы не вылезать за край карточки и экрана */
+    .pc__f { position: relative; }
+    .tip { text-decoration: underline dotted; text-decoration-color: currentColor; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: help; outline: none; }
+    .tip__box {
+      position: absolute; left: 32px; right: 0; bottom: calc(100% + var(--s-4)); z-index: 5;
+      padding: var(--s-8) var(--s-12); border-radius: var(--r-control-s); background: var(--panel); color: var(--white); box-shadow: var(--shadow-pop);
+      text-decoration: none; cursor: default; pointer-events: none;
+      opacity: 0; translate: 0 4px; transition: opacity var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out);
+    }
+    .tip:hover .tip__box, .tip:focus-visible .tip__box, .tip:focus .tip__box { opacity: 1; translate: 0 0; }
+    .pc__f.is-off { color: var(--text-3); }   /* чего нет в тарифе — серым на своём месте */
+    .pc__f.is-off svg { color: var(--text-3); opacity: 0.6; }
+    .pc__card.is-accent .pc__f.is-off, .pc__card.is-accent .pc__f.is-off svg { color: var(--text-2); }
+    @media (max-width: 1100px) {
+      /* две карточки в ряд / одна: выравнивать не с чем — обычные колонки */
+      .pcards { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; gap: var(--s-12); }
+      .pc__card { display: flex; flex-direction: column; grid-row: auto; }
+      .pc__list { display: flex; flex-direction: column; gap: var(--s-2); }
+    }
+    @media (max-width: 760px) {
+      .pcards { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .proto-switch {
+      position: fixed;
+      right: var(--s-16);
+      bottom: var(--s-16);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+      padding: var(--s-4);
+      border-radius: var(--r-control-s);
+      background: var(--panel);
+    }
+    .proto-switch span { padding: 0 var(--s-8) 0 var(--s-4); color: var(--text-inv-2); }
+    .proto-switch .proto-switch__sep { margin-left: var(--s-8); padding-left: var(--s-12); border-left: 1px solid var(--on-dark-line); }
+    .proto-switch button { padding: var(--s-4) var(--s-12); border: 0; border-radius: var(--r-inner); background: transparent; color: var(--text-inv-2); cursor: pointer; }
+    .proto-switch button.is-on { background: var(--on-dark-hover); color: var(--white); }
+    /* ---------- Вариант главной: кнопки без иконки-звёздочки (переключатель «Buttons 1 / 2», ?buttons=2) ---------- */
+
+    /* ---------- Блог: список статей (blog.html) ----------
+       По центру — заголовок H2 и подзаголовок; ниже рубрики в общей белой плашке (выбранная — чёрная) и поиск: квадратная кнопка
+       с лупой, по клику раскрывается в поле. Дальше карточки статей, Load more и CTA (как в макете Figma) */
+    .bl { width: min(var(--w-wide), calc(100% - 2 * var(--side)));   /* по сетке шапки и футера */ margin: 0 auto; padding: var(--s-64) 0 var(--s-120); }
+    .bl__head { display: flex; flex-direction: column; align-items: center; gap: var(--s-12); text-align: center; }
+    .bl__head p { max-width: 448px; color: var(--text-2); }
+    /* ---------- Вкладки (общий компонент: рубрики блога, категории кейсов, Terms/Privacy) ----------
+       белая плашка высотой 52 (как большая кнопка), внутри маленькие кнопки 40; активная — тёмная;
+       не влезают — листаются вбок без полосы прокрутки */
+    .tabs { display: flex; gap: var(--s-4); width: max-content; max-width: 100%; padding: 5px var(--s-8); overflow-x: auto; scrollbar-width: none; border: 1px solid var(--stroke); border-radius: var(--r-control); background: var(--white); }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tabs__i { flex: none; padding: 9px 16px; border: 1px solid transparent; border-radius: var(--r-inner); background: transparent; color: var(--text); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }   /* поля 9/16 = маленькая кнопка 40px */
+    .tabs__i:hover { background: var(--fill-hover); }
+    .tabs__i.is-on { background: var(--text); color: var(--white); }
+    .bl__bar { display: flex; justify-content: center; gap: var(--s-12); margin: var(--s-24) 0; }
+    /* поиск: свёрнут в кнопку 52×52 с оранжевой лупой; в фокусе или с текстом — поле 280px */
+    .bl__search { position: relative; flex: none; width: 52px; height: 52px; overflow: hidden; border: 1px solid var(--stroke); border-radius: var(--r-control); background: var(--white); cursor: pointer; transition: width var(--dur-base) var(--ease-out); }
+    .bl__search:hover { background: var(--fill-hover); }
+    .bl__search:focus-within, .bl__search.has-value { width: 280px; background: var(--white); cursor: text; }
+    .bl__search > img { position: absolute; top: 50%; left: 14px; translate: 0 -50%; pointer-events: none; }
+    .bl__search .field { width: 100%; height: 100%; padding: 0 44px 0 48px; border: 0; border-radius: 0; background: transparent; }
+    .bl__search .field::placeholder { opacity: 0; transition: opacity var(--dur-fast); }
+    .bl__search:focus-within .field::placeholder { opacity: 1; }
+    .bl__search .field::-webkit-search-cancel-button { display: none; }
+    .bl__search .field:focus { outline: none; }
+    .bl__search:focus-within { border-color: var(--text); }
+    .bl__clear { position: absolute; top: 50%; right: var(--s-8); translate: 0 -50%; display: none; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-inner); background: transparent; color: var(--text-3); cursor: pointer; }
+    .bl__clear:hover { background: var(--fill-hover); color: var(--text); }
+    .bl__search.has-value .bl__clear { display: grid; }
+    /* карточка статьи: слева белая карточка с рубрикой · датой и заголовком, справа картинка 3:2 (заходит на текст на 5px,
+       как в нишах и шагах); у первой статьи (.is-feat) — во всю ширину, заголовок крупнее и анонс */
+    .bl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-20); list-style: none; }
+    .bl-grid > .is-feat { grid-column: 1 / -1; }
+    .bcard { display: flex; height: 100%; color: var(--text); transition: translate var(--dur-base) var(--ease-out); }
+    .bcard__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--s-8); margin-right: -5px; padding: var(--s-20); border: 1px solid var(--stroke); border-radius: var(--r-card); background: var(--white); }
+    .bcard__meta { display: flex; gap: var(--s-8); color: var(--text-2); }
+    .bcard p { color: var(--text-2); }
+    .bcard__img { position: relative; flex: 1 1 0; min-width: 0; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--stroke); border-radius: var(--r-card); background: var(--orange); }
+    .bcard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale var(--dur-xslow) var(--ease-out); }
+    .bcard__img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow-img); pointer-events: none; }
+    @media (min-width: 761px) {
+      .bl-grid > li:not(.is-feat) .bcard__img { order: -1; z-index: 1; }
+      .bl-grid > li:not(.is-feat) .bcard__text { margin: 0 0 0 -5px; }
+    }
+    .is-feat .bcard__text { flex: none; width: calc(50% + 5px); padding: var(--s-20) var(--s-40); }   /* текст и картинка 50 на 50 (5px текста под картинкой) */
+    @media (hover: hover) {
+      .bcard:hover { translate: 0 -4px; }
+      .bcard:hover .bcard__img img { scale: 1.04; }
+    }
+    .bl__list > li { animation: rise var(--dur-reveal) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 0.08s); }   /* карточки появляются волной — и при загрузке, и по Load more */
+    .post__meta { color: var(--text-3); }
+    .bl__empty { display: none; flex-direction: column; align-items: center; gap: var(--s-16); padding: var(--s-64) 0; color: var(--text-2); text-align: center; }
+    .bl__empty.is-on { display: flex; }
+    .bl__empty .btn { margin: 0; }
+    .bl__more { display: flex; justify-content: center; margin-top: var(--s-24); }
+    .bl__more .btn { margin: 0; }
+    .bl__more[hidden] { display: none; }
+    /* планшет: маленькие карточки — по две в ряд, но вертикальные (картинка сверху, текст под ней заходит на 5px);
+       большая — горизонтальная 50/50. В одну колонку — только на мобиле */
+    @media (min-width: 761px) and (max-width: 1100px) {
+      .bl-grid > li:not(.is-feat) .bcard { flex-direction: column; }
+      .bl-grid > li:not(.is-feat) .bcard__img { flex: none; }
+      .bl-grid > li:not(.is-feat) .bcard__text { flex: 1 0 auto; justify-content: flex-start; margin: -5px 0 0; }
+    }
+    /* планшет: карточка уже, чем на десктопе, — заголовок большой карточки H3 вместо H2 (иначе 5+ строк) */
+    @media (min-width: 761px) and (max-width: 1100px) {
+      .bl-grid .is-feat .bcard h3 { font-size: var(--t-h3); line-height: var(--t-h3-lh); }
+    }
+    @media (max-width: 760px) {
+      .bl { padding: var(--s-32) 0 var(--s-80); }
+      .bl__bar { flex-direction: column; align-items: stretch; }
+      .bl__search, .bl__search:focus-within, .bl__search.has-value { width: 100%; }
+      .bl__search .field::placeholder { opacity: 1; }
+      /* рубрики — лентой, листается пальцем */
+      .bl-grid { grid-template-columns: minmax(0, 1fr); }
+      /* карточка: картинка сверху, текст под ней (заходит на картинку на 5px) */
+      .bcard { flex-direction: column; }
+      .bcard__img { flex: none; order: -1; }
+      .bcard__text, .is-feat .bcard__text { flex: none; width: auto; margin: -5px 0 0; padding: var(--s-20); }
+    }
+
+    /* ---------- Блог, вариант 2 — журнал (класс .blog-2 на <html>, ?v=2) ----------
+       Сверху главные статьи: большая слева + две справа; ниже «Latest» — плитка из 6 карточек как на главной;
+       «All articles» — список строками с рубриками, поиском и Load more; внизу — топ авторов (у них будут свои страницы) */
+    .bl-v2 { display: none; }
+    .blog-2 .bl-v1 { display: none; }
+    .blog-2 .bl-v2 { display: block; }
+    .bl2-img { position: relative; overflow: hidden; border: 1px solid var(--img-stroke); border-radius: var(--r-card); background: var(--orange); }
+    .bl2-img img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--dur-xslow) var(--ease-out); }
+    .bl2-img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow-img); }
+    @media (hover: hover) {
+      .bl2-feat:hover .bl2-img img, .bl2-side a:hover .bl2-img img, .prow:hover .bl2-img img { scale: 1.04; }
+    }
+    .bl2-meta { color: var(--text-3); }
+    .bl2-sec { margin-top: var(--s-96); }
+    .bl2-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-16); margin-bottom: var(--s-24); }
+    /* главные статьи */
+    .bl2-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--s-24); margin-top: var(--s-48); }
+    .bl2-feat { display: flex; flex-direction: column; gap: var(--s-20); }
+    .bl2-feat .bl2-img { aspect-ratio: 2 / 1; }
+    .bl2-feat__text { display: flex; flex-direction: column; gap: var(--s-12); }
+    .bl2-feat p { color: var(--text-2); }
+    .bl2-by { display: flex; align-items: center; gap: var(--s-8); margin-top: var(--s-4); color: var(--text-3); }
+    .bl2-by b { color: var(--text); font-weight: 500; }
+    .bl2-ava { display: grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--orange-soft); color: var(--text); font: 600 11px/1 var(--font-ui); }
+    .bl2-side { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--s-24); }
+    .bl2-side a { display: flex; flex-direction: column; gap: var(--s-16); min-height: 0; }
+    .bl2-side .bl2-img { flex: 1; min-height: 160px; }
+    .bl2-side__text { display: flex; flex-direction: column; gap: var(--s-8); }
+    /* все статьи — строками */
+    .bl2-all .bl__bar { margin: 0 0 var(--s-8); }
+    .bl2-rows { list-style: none; }
+    .bl2-rows > li { border-bottom: 1px solid var(--stroke); animation: rise var(--dur-reveal) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 0.06s); }
+    .prow { display: grid; grid-template-columns: 220px minmax(0, 1fr) 160px; align-items: center; gap: var(--s-32); padding: var(--s-24) 0; }
+    .prow .bl2-img { aspect-ratio: 16 / 10; border-radius: var(--r-control); }
+    .prow__text { display: flex; flex-direction: column; gap: var(--s-8); }
+    .prow p { color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prow__date { color: var(--text-3); text-align: right; }
+    .prow h3 { transition: color var(--dur-base) var(--ease-out); }
+    @media (hover: hover) { .prow:hover h3 { color: var(--orange); } }
+    /* авторы */
+    .bl2-authors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-12); list-style: none; }
+    .bl2-author { display: flex; align-items: center; gap: var(--s-16); padding: var(--s-20); border: 1px solid var(--stroke); border-radius: var(--r-card); background: var(--white); transition: translate var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+    @media (hover: hover) { .bl2-author:hover { translate: 0 -4px; box-shadow: var(--shadow-lift); } }
+    .bl2-author .bl2-ava { width: 56px; height: 56px; font-size: 18px; }
+    .bl2-author div { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+    .bl2-author small { color: var(--text-3); }
+    .bl2-author img { flex: none; margin-left: auto; rotate: 180deg; opacity: 0.4; }
+    @media (max-width: 1100px) {
+      .bl2-top { grid-template-columns: minmax(0, 1fr); }
+      .bl2-side { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bl2-side .bl2-img { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+      .prow { grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-24); }
+      .prow__date { display: none; }
+      .bl2-authors { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .bl2-top { margin-top: var(--s-32); gap: var(--s-32); }
+      .bl2-side { grid-template-columns: minmax(0, 1fr); gap: var(--s-20); }
+      /* на мобиле вторые статьи — строкой: картинка слева */
+      .bl2-side a { flex-direction: row; align-items: center; gap: var(--s-16); }
+      .bl2-side .bl2-img { width: 112px; aspect-ratio: 1; border-radius: var(--r-control); }
+      .bl2-sec { margin-top: var(--s-64); }
+      .prow { grid-template-columns: minmax(0, 1fr) 96px; align-items: start; gap: var(--s-16); padding: var(--s-20) 0; }
+      .prow .bl2-img { order: 2; aspect-ratio: 1; }
+      .prow p { display: none; }
+    }
+
+    /* ---------- Авторы блога: список (authors.html) и страница автора (author-<slug>.html) ----------
+       Список — карточки: фото, имя H4, должность и число статей; под курсором карточка приподнимается.
+       Страница автора — фото и имя Display M, как заголовок статьи; ниже разделы строками, как в кейсе, и статьи карточками */
+    .bl__head .ar__crumbs { margin-bottom: var(--s-4); }
+    .bl__head--left { align-items: flex-start; text-align: left; }   /* список авторов: заголовок по левому краю */
+    .au-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-20); margin-top: var(--s-40); list-style: none; }
+    .au-card { display: flex; align-items: center; gap: var(--s-20); height: 100%; padding: var(--s-20); border: 1px solid var(--stroke); border-radius: var(--r-card); background: var(--white); color: var(--text); transition: translate var(--dur-base) var(--ease-out); }
+    .au-card__img { flex: none; width: 96px; height: 96px; border: 1px solid var(--stroke); border-radius: var(--r-control); object-fit: cover; }
+    .au-card__text { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+    .au-card p { color: var(--text-2); }
+    .au-card span { color: var(--text-3); }
+    @media (hover: hover) { .au-card:hover { translate: 0 -4px; } }
+    .au__head { display: flex; align-items: center; gap: var(--s-40); margin-top: var(--s-24); }
+    .au__img { flex: none; width: 200px; height: 200px; border: 1px solid var(--stroke); border-radius: var(--r-card); object-fit: cover; }
+    .au__intro { display: flex; flex-direction: column; gap: var(--s-20); }
+    .au__intro h1 { font-family: var(--font-display); font-size: var(--t-display-m); font-weight: 700; line-height: var(--t-display-m-lh); letter-spacing: -0.06em; }
+    .au__info { max-width: 980px; margin-top: var(--s-56); }
+    @media (max-width: 1100px) {
+      .au-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .au-list { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-32); }
+      .au-card__img { width: 72px; height: 72px; }
+      .au__head { flex-direction: column; align-items: flex-start; gap: var(--s-24); }
+      .au__img { width: 140px; height: 140px; }
+      .au__info { margin-top: var(--s-40); }
+    }
+    /* ---------- Статья блога (article.html) ----------
+       Крошки, заголовок Display M, дата · время чтения · автор, шеринг; обложка; текст 720px + оглавление справа (прилипает);
+       в конце — шеринг и оценка статьи, другие статьи, призыв с формой. На мобиле оглавление — раскрывашкой, шеринг — плашкой снизу */
+    .ar { width: min(var(--w-wide), calc(100% - 2 * var(--side)));   /* по сетке шапки и футера */ margin: 0 auto; padding: var(--s-40) 0 var(--s-96); }
+    .ar__crumbs { display: flex; align-items: center; gap: var(--s-8); color: var(--text-3); }
+    .ar__crumbs a:hover { color: var(--text); }
+    .ar__head { display: flex; flex-direction: column; gap: var(--s-20); max-width: calc(100% - 260px - var(--s-96)); margin-top: var(--s-24); }   /* по ширине левой колонки (обложки) */
+    .ar__head h1, .bl__head h1 { font-family: var(--font-display); font-size: var(--t-display-m); font-weight: 700; line-height: var(--t-display-m-lh); letter-spacing: -0.06em; }   /* заголовки страниц блога, статьи и авторов — Display M */
+    .ar__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8); color: var(--text-3); }
+    .ar__meta a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .ar__share { display: flex; align-items: center; gap: var(--s-8); }
+    .ar__share-label { margin-right: var(--s-4); color: var(--text-3); }
+    .ar__share-btn {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-control-s);
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color var(--dur-fast), border-color var(--dur-fast);
+    }
+    .ar__share-btn:hover { background: var(--fill-hover); }
+    .ar__share-btn.is-copied { border-color: var(--text); }
+    .ar__tip { position: absolute; bottom: calc(100% + var(--s-8)); left: 50%; translate: -50% 4px; padding: var(--s-4) var(--s-8); border-radius: var(--r-inner); background: var(--text); color: var(--white); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast), translate var(--dur-fast); }
+    .ar__share-btn.is-copied .ar__tip { opacity: 1; translate: -50% 0; }
+    /* обложка — в колонке текста, оглавление справа начинается сразу рядом с ней */
+    .ar__cover { position: relative; aspect-ratio: 3 / 2; margin-bottom: var(--s-40); overflow: hidden; border: 1px solid var(--stroke); border-radius: var(--r-card); background: var(--orange); }
+    .ar__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ar__cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow-img); pointer-events: none; }
+    /* левая колонка тянется до оглавления (между ними 96): обложка во всю её ширину, сам текст — не шире 800 для удобного чтения */
+    .ar__layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--s-96); margin-top: var(--s-40); }
+    /* текст статьи */
+    .ar__body { max-width: 800px; color: var(--text-2); font: 400 var(--t-article)/var(--t-article-lh) var(--font-ui); }
+    .ar__body > * + * { margin-top: var(--s-20); }
+    .ar__body h2 { margin-top: var(--s-48); scroll-margin-top: var(--s-24); color: var(--text); font-family: var(--font-display); font-size: var(--t-h3); font-weight: 600; line-height: var(--t-h3-lh); letter-spacing: -0.03em; }
+    .ar__body h2 + * { margin-top: var(--s-16); }
+    .ar__body strong { color: var(--text); font-weight: 500; }
+    .ar__body a { color: var(--text); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .ar__body a:hover { text-decoration-color: currentColor; }
+    .ar__body ul, .ar__body ol { display: flex; flex-direction: column; gap: var(--s-12); padding-left: var(--s-24); }
+    .ar__body li::marker { color: var(--orange); }
+    /* оглавление: справа, прилипает; текущий раздел подсвечен */
+    .ar__aside { position: sticky; top: var(--s-24); align-self: start; display: flex; flex-direction: column; gap: var(--s-32); }
+    .ar__toc-title { margin-bottom: var(--s-12); color: var(--text-3); font: 500 var(--t-caption)/var(--t-caption-lh) var(--font-ui); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ar__toc ol { display: flex; flex-direction: column; list-style: none; }
+    .ar__toc a { display: block; padding: var(--s-8) 0 var(--s-8) var(--s-16); border-left: 2px solid var(--stroke); color: var(--text-3); transition: color var(--dur-fast), border-color var(--dur-fast); }
+    .ar__toc a:hover { color: var(--text); }
+    .ar__toc a.is-on { border-left-color: var(--orange); color: var(--text); }
+    .ar__toc-m { display: none; }
+    /* конец статьи: шеринг и оценка */
+    .ar__end { display: flex; flex-direction: column; gap: var(--s-24); max-width: 800px; margin-top: var(--s-56); padding-top: var(--s-32); border-top: 1px solid var(--stroke); }
+    .ar__rate { display: flex; align-items: center; justify-content: space-between; gap: var(--s-24); padding: var(--s-24) var(--s-32); border: 1px solid var(--stroke); border-radius: var(--r-card); background: var(--white); }
+    .ar__rate-text { display: flex; flex-direction: column; gap: var(--s-4); }
+    .ar__rate-text p { color: var(--text-3); }
+    .ar__faces { display: flex; gap: var(--s-8); }
+    .ar__face { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--stroke); border-radius: var(--r-pill); background: var(--white); color: var(--text-2); cursor: pointer; transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), scale var(--dur-fast) var(--ease-out); }
+    .ar__face:hover { background: var(--fill-hover); color: var(--text); scale: 1.06; }
+    .ar__face.is-on { border-color: var(--orange); background: var(--orange); color: var(--text); }
+    .ar__rate.is-done .ar__face:not(.is-on) { opacity: 0.4; }
+    /* другие статьи и призыв */
+    .ar__more { margin-top: var(--s-96); }
+    .ar__more-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-16); margin-bottom: var(--s-24); }
+    .ar__more-head .blog__btn { margin: 0; }
+    /* ---------- CTA «Let’s build something mad together» (блог, статья) ----------
+       Карточка с фото (люди на оранжевом) во всю площадь, по центру белый заголовок H2, текст и белая кнопка */
+    .mad-cta { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-28); margin-top: var(--s-72); padding: 41px var(--s-40); overflow: hidden; border: 1px solid var(--stroke); border-radius: var(--r-card); background: var(--orange); color: var(--white); text-align: center; }
+    .mad-cta__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .mad-cta__text { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--s-8); max-width: 526px; }
+    .mad-cta h2 { max-width: 460px; }
+    .mad-cta p { max-width: 336px; }
+    .mad-cta .btn { position: relative; margin: 0; }
+    @media (max-width: 760px) {
+      .mad-cta { margin-top: var(--s-56); padding: var(--s-56) var(--s-20); }
+      .mad-cta__bg { object-position: 50% 50%; }
+    }
+    /* плашка шеринга на мобиле: появляется, когда шеринг в начале статьи ушёл за экран, и прячется у конца статьи */
+    .ar__bar { display: none; }
+    @media (max-width: 1100px) {
+      .ar__layout { grid-template-columns: minmax(0, 1fr); }
+      .ar__aside { display: none; }
+      .ar__head { max-width: none; }   /* оглавления справа нет — заголовок во всю ширину */
+      .ar__toc-m { display: block; margin-bottom: var(--s-32); border: 1px solid var(--stroke); border-radius: var(--r-control); background: var(--white); }
+      .ar__toc-m summary { display: flex; align-items: center; justify-content: space-between; padding: var(--s-12) var(--s-16); color: var(--text); font: 500 var(--t-btn)/var(--t-btn-lh) var(--font-ui); cursor: pointer; list-style: none; }
+      .ar__toc-m summary::-webkit-details-marker { display: none; }
+      .ar__toc-m summary svg { transition: rotate var(--dur-base) var(--ease-out); }
+      .ar__toc-m[open] summary svg { rotate: 180deg; }
+      .ar__toc-m .ar__toc { padding: 0 var(--s-16) var(--s-12); }
+      .ar__toc-m .ar__body { font: inherit; }
+    }
+    @media (max-width: 760px) {
+      .ar { padding: var(--s-24) 0 var(--s-80); }
+      .ar__cover { margin-bottom: var(--s-24); }
+      .ar__layout { margin-top: var(--s-24); }
+      .ar__body h2 { margin-top: var(--s-40); }
+      .ar__rate { flex-direction: column; align-items: flex-start; padding: var(--s-20); }
+      .ar__faces { width: 100%; justify-content: space-between; }
+      .ar__more { margin-top: var(--s-64); }
+      .ar__more-head:not(.blog__head) .blog__btn { display: none; }
+      .ar__bar {
+        position: fixed;
+        left: var(--s-12);
+        right: var(--s-12);
+        bottom: var(--s-12);
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--s-8) var(--s-8) var(--s-8) var(--s-16);
+        border: 1px solid var(--stroke);
+        border-radius: var(--r-control);
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        translate: 0 calc(100% + var(--s-24));
+        transition: translate var(--dur-slow) var(--ease-out);
+      }
+      .ar__bar.is-on { translate: 0 0; }
+    }
+
+    /* ---------- Страница 404 (404.html — собирает maads-tools/build_legal.py) ----------
+       По центру подпись, заголовок H2, текст и кнопка на главную; под ними широкая картинка (Figma 7597:25925) */
+    .nf { width: min(var(--w-wide), calc(100% - 2 * var(--side))); margin: 0 auto; padding: var(--s-72) 0 var(--s-120); display: flex; flex-direction: column; align-items: center; gap: var(--s-56); }
+    .nf__text { display: flex; flex-direction: column; align-items: center; gap: var(--s-12); max-width: 640px; text-align: center; }   /* заголовок Display M — в одну строку на десктопе */
+    .nf__code { color: var(--text); }   /* H4 основным цветом — как подписи цифр («years building brands…») */
+    .nf__text p:not(.nf__code) { max-width: 464px; color: var(--text-2); }
+    @media (min-width: 761px) { .nf__text h1 + p { margin-top: var(--s-8); } }   /* на десктопе текст чуть дальше от крупного заголовка: 12 + 8 = 20px */
+    .nf__text .btn { margin-top: var(--s-16); }
+    .nf__img { position: relative; width: 100%; height: 447px; overflow: hidden; border: 1px solid var(--img-stroke); border-radius: var(--r-card); }
+    .nf__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+    .nf__img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow-img); pointer-events: none; }
+    @media (max-width: 760px) {
+      .nf { padding: var(--s-64) 0 var(--s-80); gap: var(--s-56); }   /* блок ниже от шапки, до картинки — больше */
+      .nf__img { height: 320px; }
+      .nf__img img { object-position: 22% 50%; }   /* на узком экране в кадре — девушка у сцены */
+    }
+
+    /* ---------- Страницы Terms of Service и Privacy Policy (terms.html, privacy.html — собирает скрипт из текстов maads.com) ----------
+       Колонка 760px по центру; сверху переключатель между двумя документами, заголовок Display M, дата;
+       разделы — H3, текст — Body второстепенным цветом, номера пунктов и выделения — основным */
+    .legal-head { position: relative; height: 80px; }
+    .legal { width: min(760px, calc(100% - 2 * var(--side))); margin: 0 auto; padding: var(--s-56) 0 var(--s-120); }
+    .legal__tabs { margin-bottom: var(--s-32); }
+    .legal h1, .nf__text h1 { font-family: var(--font-display); font-size: var(--t-display-m); font-weight: 700; line-height: var(--t-display-m-lh); letter-spacing: -0.06em; }
+    .legal__meta { margin-top: var(--s-16); color: var(--text-3); }
+    .legal__body { display: flex; flex-direction: column; gap: var(--s-16); margin-top: var(--s-48); color: var(--text-2); }
+    .legal__body h2 { margin-top: var(--s-32); color: var(--text); }
+    .legal__body h2:first-child { margin-top: 0; }
+    .legal__sub { padding-left: var(--s-24); }   /* подпункты третьего уровня (6.1.1.) — со сдвигом */
+    .legal__body ul { display: flex; flex-direction: column; gap: var(--s-8); padding-left: var(--s-24); }
+    .legal__body b { color: var(--text); font-weight: 500; }
+    .legal__body a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; word-break: break-word; }
+    @media (max-width: 760px) {
+      .legal-head { height: 64px; }
+      .legal { padding: var(--s-32) 0 var(--s-80); }
+      .legal__body { margin-top: var(--s-32); }
+      .legal__body h2 { margin-top: var(--s-24); }
+    }
+
+    /* ---------- Меню на мобиле (≤760): кнопка в шапке, меню выезжает сверху ----------
+       Белая панель на всю ширину со скруглёнными нижними углами (как подложка шапки); сверху та же строка —
+       логотип и крестик ровно на месте кнопки меню; пункты — крупно (H2), внизу кнопка формы */
+    .nav__right { display: flex; align-items: center; gap: var(--s-8); }
+    .nav__burger, .mmenu__close {
+      display: none;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-control-s);
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .nav__burger { background: transparent; }   /* в шапке без заливки — как кнопка Contact Us */
+    .mmenu { position: fixed; inset: 0; z-index: 250; visibility: hidden; transition:  visibility 0s var(--dur-slow); }
+    .mmenu.is-open { visibility: visible; transition:  none; }
+    .mmenu__overlay { position: absolute; inset: 0; background: var(--overlay); opacity: 0; transition:  opacity var(--dur-base) var(--ease-out); }
+    .mmenu.is-open .mmenu__overlay { opacity: 1; }
+    .mmenu__panel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      max-height: 100%;
+      overflow-y: auto;
+      padding: var(--bt, var(--s-16)) var(--side) var(--s-24);
+      border-radius: 0 0 var(--r-card) var(--r-card);
+      background: var(--white);
+      translate: 0 -100%;
+      transition:  translate var(--dur-slow) var(--ease-out);
+    }
+    .mmenu.is-open .mmenu__panel { translate: 0 0; }
+    .mmenu__top { display: flex; align-items: center; justify-content: space-between; height: 40px; }
+    .mmenu__links { display: flex; flex-direction: column; align-items: center; margin-top: var(--s-24); text-align: center; }   /* пункты по центру */
+    .mmenu__links a { padding: var(--s-16) 0; color: var(--text); }
+    .mmenu__panel .btn { width: 100%; margin: var(--s-20) 0 0; justify-content: center; }
+    .mmenu.is-open .mmenu__panel [style*="--i"] { animation:  rise var(--dur-reveal) var(--ease-out) backwards; animation-delay: calc(0.1s + var(--i) * 0.06s); }
+    @media (max-width: 760px) {
+      .nav__burger, .mmenu__close { display: grid; }
+    }
+    @media (min-width: 761px) { .mmenu { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .mmenu__panel, .mmenu__overlay { transition:  none; } .mmenu.is-open .mmenu__panel [style*="--i"] { animation:  none; } }
+
+    /* ---------- Кейс: та же панель, что у формы, но шире (880px); у каждого кейса своя ссылка #case-… ----------
+       Наверху — логотип и теги из карточки, заголовок H2, цифры; ниже — разделы «Client / Scope / …»
+       в две колонки (название H4 слева, текст Body справа), в конце — призыв и кнопка формы */
+    .case4[data-case] { cursor: pointer; }
+    .case4[data-case]:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+    .lead--case .lead__panel { width: min(880px, calc(100% - 16px)); padding: var(--s-48) var(--s-56); }
+    .case-view .case4__top { padding-right: var(--s-56); }   /* теги не заходят под крестик */
+    .case-view h2 { margin-top: var(--s-32); max-width: 640px; }
+    .case-view .case4__stats { margin-top: var(--s-28); }
+    .case-view__info { margin-top: var(--s-40); }
+    .case-view__row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-24); padding: var(--s-24) 0; border-top: 1px solid var(--stroke); }
+    .case-view__row dd { display: flex; flex-direction: column; gap: var(--s-12); color: var(--text-2); }
+    .case-view__row .case-view__lead { color: var(--text); }   /* главный вывод — начертанием названия раздела (H4) */
+    .case-view__cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-24);
+      margin-top: var(--s-12);
+      padding: var(--s-28);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: var(--white);
+    }
+    .case-view__cta div { display: flex; flex-direction: column; gap: var(--s-8); }
+    .case-view__cta p { max-width: 290px; color: var(--text-2); }   /* «…we’ll find / the channels that work.» */
+    .case-view__cta .btn { flex: none; margin: 0; }
+    /* соседние кейсы: две карточки внизу (если кейсов два — только «следующий») */
+    .case-view__nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-12); margin-top: var(--s-16); }
+    .case-view__nav button {
+      display: flex;
+      align-items: center;
+      gap: var(--s-16);
+      min-width: 0;
+      padding: var(--s-20) var(--s-24);
+      border: 1px solid var(--stroke);
+      border-radius: var(--r-card);
+      background: transparent;   /* без заливки — заливка только у блока-призыва */
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition:  background-color var(--dur-base);
+    }
+    .case-view__nav button:hover { background: var(--fill-hover); }
+    .case-view__nav .is-next { grid-column: 2; flex-direction: row-reverse; text-align: right; }
+    .case-view__nav span { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+    .case-view__nav small { color: var(--text-3); }
+    .case-view__nav em { font-style: normal; font-weight: 500; }   /* компания перед названием кейса */
+    .case-view__nav b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }   /* название — до двух строк */
+    .case-view__nav svg { flex: none; transition:  translate var(--dur-base) var(--ease-out); }
+    .case-view__nav .is-prev:hover svg { translate: -3px 0; }
+    .case-view__nav .is-next:hover svg { translate: 3px 0; }
+    @media (max-width: 760px) {
+      /* на мобиле тоже рядом: поля и стрелка компактнее, название — Body S, до трёх строк */
+      .case-view__nav button { gap: var(--s-8); padding: var(--s-16) var(--s-12); border-radius: var(--r-control); }
+      .case-view__nav b { font-size: var(--t-body-s); line-height: var(--t-body-s-lh); -webkit-line-clamp: 3; }
+      .case-view__nav svg { width: 18px; height: 18px; }
+      .lead--case .lead__panel { width: 100%; padding: var(--s-64) var(--s-16) var(--s-32); }
+      .case-view h2 { margin-top: var(--s-24); }
+      .case-view__row { grid-template-columns: 1fr; gap: var(--s-8); padding: var(--s-20) 0; }
+      .case-view__cta { flex-direction: column; align-items: flex-start; gap: var(--s-16); padding: var(--s-20); }
+      .case-view__cta h3 { font-size: 24px; line-height: 28px; }   /* заголовок призыва на мобиле крупнее обычного H3 (как H3 на десктопе) */
+    }
+
+  </style>
+</head>
+<body class="legal-page">
+  <div class="legal-head">
+    <header class="nav display">
+      <a class="logo" href="landing-preview.html"><img src="assets/platforms/nav-union.svg" width="22.001" height="22" alt="">maads</a>
+      <nav class="menu">
+        <a class="nav__link" href="landing-preview.html#industries">Industries</a>
+        <a class="nav__link" href="landing-preview.html#cases">Cases</a>
+        <a class="nav__link" href="landing-preview.html#pricing">Pricing</a>
+        <a class="nav__link" href="landing-preview.html#faq">FAQ</a>
+        <a class="nav__link" href="blog.html">Blog</a>
+      </nav>
+      <div class="nav__right">
+        <a class="nav__link nav__link--outline" href="landing-preview.html#lead">Contact Us</a>
+        <button class="nav__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu" data-mmenu-open><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 6.5h12M3 11.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+  </div>
+
+  <main class="legal display">
+    <div class="tabs legal__tabs"><a class="tabs__i" href="terms.html">Terms of Service</a><a class="tabs__i is-on" aria-current="page" href="privacy.html">Privacy Policy</a></div>
+    <h1>Privacy Policy</h1>
+    <p class="legal__meta">Version 1.0 – Last updated: 25 July 2025</p>
+    <article class="legal__body">
+      <p>This Privacy Policy (“Policy”) applies to (<a href="https://maads.com">https://maads.com</a>), and MAADS (“Company”) and governs data collection and usage. For the purposes of this Privacy Policy, unless otherwise noted, all references to the Company include (<a href="https://maads.com">https://maads.com</a>). The Company’s website is a marketing services site. By using the Company website, you consent to the data practices described in this statement. For more information about your legal relationship with MAADS Ltd, including your rights and obligations when using our services, please refer to our Terms of Service.</p>
+      <h2>Data Controller</h2>
+      <p>MAADS Ltd is the data controller responsible for determining the purposes and means of processing your personal information under this Policy.</p>
+      <h2>Collection of your Personal Information</h2>
+      <p>In order to better provide you with products and services offered, the Company may collect personally identifiable information, such as your:</p>
+      <ul><li>First and last name;</li><li>Mailing address;</li><li>Email address;</li><li>Phone number;</li><li>Employer;</li><li>Job title.</li></ul>
+      <p>If you purchase the Company’s products and services, we collect billing and credit card information. This information is used to complete the purchase transaction.</p>
+      <p>The Company may also collect anonymous demographic information, which is not unique to you, such as your:</p>
+      <ul><li>Age</li><li>Gender</li></ul>
+      <p>We do not collect any personal information about you unless you voluntarily provide it to us. However, you may be required to provide certain personal information to us when you elect to use certain products or services. These may include: (a) registering for an account; (b) entering a sweepstakes or contest sponsored by us or one of our partners; (c) signing up for special offers from selected third parties; (d) sending us an email message; (e) submitting your credit card or other payment information when ordering and purchasing products and services. To wit, we will use your information for, but not limited to, communicating with you in relation to services and/or products you have requested from us. We also may gather additional personal or non-personal information in the future.</p>
+      <h2>Use of your Personal Information</h2>
+      <p>The Company collects and uses your personal information in the following ways:</p>
+      <ul><li>to operate and deliver the services you have requested;</li><li>to provide you with information, products, or services that you request from us;</li><li>to provide you with notices about your account;</li><li>to carry out the Company’s obligations and enforce our rights arising from any contracts entered between you and us, including for billing and collection;</li><li>to notify you about changes to our (<a href="https://maads.com">https://maads.com</a>) or any products or services we offer or provide through it;</li><li>in any other way we may describe when you provide the information;</li><li>for any other purpose with your consent;</li><li>to fulfill and manage your selected Subscription Package, including invoicing, access authorization, and delivery of services under our Terms of Service.</li></ul>
+      <p>The Company may also use your personally identifiable information to inform you of other products or services available from the Company and its affiliates.</p>
+      <h2>Legal Basis for Processing</h2>
+      <p>We process your personal data on one or more of the following legal bases:</p>
+      <ul><li>Your consent;</li><li>The necessity of processing for the performance of a contract with you;</li><li>Compliance with legal obligations to which we are subject;</li><li>Our legitimate interests in providing and improving our services and maintaining communication with you, provided that such interests are not overridden by your data protection rights.</li></ul>
+      <h2>Sharing Information with Third Parties</h2>
+      <p>The Company does not sell, rent, or lease its customer lists to third parties. The Company may, from time to time, contact you on behalf of external business partners about a particular offering that may be of interest to you. In those cases, your unique personally identifiable information (email, name, address, phone number) is transferred to the third party. The Company may share data with trusted partners to help perform statistical analysis, send you email or postal mail, provide customer support, or arrange for deliveries. All such third parties are prohibited from using your personal information except to provide these services to the Company, and they are required to maintain the confidentiality of your information.</p>
+      <p>The Company may disclose your personal information, without notice, if required to do so by law or in the good faith belief that such action is necessary to: (a) conform to the edicts of the law or comply with legal process served on the Company or the site; (b) protect and defend the rights or property of the Company; and/or (c) act under exigent circumstances to protect the personal safety of users of the Company, or the public.</p>
+      <h2>Opt-Out of Disclosure of Personal Information to Third Parties</h2>
+      <p>In connection with any personal information we may disclose to a third party for a business purpose, you have the right to know:</p>
+      <ul><li>The categories of personal information that we disclosed about you for a business purpose;</li><li>You may have the right, under applicable data protection laws, to opt out of the disclosure of your personal information to third parties for certain business purposes;</li><li>If you exercise this right, we will refrain from sharing your personal data with third parties, unless you subsequently give us explicit permission to do so.</li></ul>
+      <h2>Tracking User Behavior</h2>
+      <p>The Company may keep track of the websites and pages our users visit within the Company, in order to determine what the Company services are the most popular. This data is used to deliver customized content and advertising within the Company to customers whose behavior indicates that they are interested in a particular subject area.</p>
+      <h2>Automatically Collected Information</h2>
+      <p>The Company may automatically collect information about your computer hardware and software. This information can include your IP address, browser type, domain names, access times, and referring website addresses. This information is used for the operation of the service, to maintain quality of the service, and to provide general statistics regarding the use of the Company’s website.</p>
+      <h2>Use of Cookies</h2>
+      <p>The Company’s website may use “cookies” to help you personalize your online experience. A cookie is a text file that is placed on your hard disk by a web page server. Cookies cannot be used to run programs or deliver viruses to your computer. Cookies are uniquely assigned to you, and can only be read by a web server in the domain that issued the cookie to you.</p>
+      <p>One of the primary purposes of cookies is to provide a convenience feature to save you time. The purpose of a cookie is to tell the web server that you have returned to a specific page. For example, if you personalize the Company’s pages, or register with Company’s site or services, a cookie helps the Company to recall your specific information on subsequent visits. This simplifies the process of recording your personal information, such as billing addresses, shipping addresses, and so on. When you return to the same website, the information you previously provided can be retrieved, so you can easily use the Company’s features that you customized.</p>
+      <p>You have the ability to accept or decline cookies. Most web browsers automatically accept cookies, but you can usually modify your browser settings to decline cookies if you prefer. If you choose to decline cookies, you may not be able to fully experience the interactive features of the Company’s services or websites you visit.</p>
+      <h2>Links</h2>
+      <p>This website contains links to other sites. Please be aware that we are not responsible for the content or privacy practices of such other sites. We encourage our users to be aware when they leave our site and to read the privacy statements of any other site that collects personally identifiable information.</p>
+      <h2>Security of your Personal Information</h2>
+      <p>The Company takes appropriate measures to protect your personal information from unauthorized access, use, or disclosure. One of the key safeguards in place is the use of Secure Sockets Layer (SSL) encryption. When transmitting sensitive information—such as credit card details—to external websites, the Company uses SSL or equivalent encryption technologies to ensure secure data transfer.</p>
+      <p>We strive to take appropriate security measures to protect against unauthorized access to or alteration of your personal information. Unfortunately, no data transmission over the Internet or any wireless network can be guaranteed to be 100% secure. As a result, while we strive to protect your personal information, you acknowledge that: (a) there are security and privacy limitations inherent to the Internet that are beyond our control; and (b) the security, integrity, and privacy of any and all information and data exchanged between you and us through this site cannot be guaranteed.</p>
+      <h2>Data Retention and Access Rights</h2>
+      <p>The Company retains your personal information only for as long as necessary to fulfill the purposes for which it was collected, including to comply with applicable legal, regulatory, tax, or accounting requirements.</p>
+      <p>Upon expiration of the applicable retention period, your data will be securely deleted or anonymized. You have the right to request access to the personal information the Company holds about you, receive a copy of such data, and request correction or deletion, subject to legal limitations. To exercise your rights, you may contact us at: (<a href="mailto:info@maads.com">info@maads.com</a>)</p>
+      <h2>Right to Rectification</h2>
+      <p>If you believe that any personal information we hold about you is inaccurate, incomplete, or outdated, you have the right to request its correction.</p>
+      <p>Upon receiving a valid request, we will take reasonable steps to rectify the data without undue delay, unless we are legally required or entitled to retain it as originally provided.</p>
+      <p>To exercise this right, please contact us at: (<a href="mailto:info@maads.com">info@maads.com</a>)</p>
+      <h2>Right to Deletion</h2>
+      <p>Subject to certain exceptions set out below, on receipt of a verifiable request from you, we will:</p>
+      <ul><li>Delete your personal information from our records; and</li><li>Direct any service providers to delete your personal information from their records.</li></ul>
+      <p>Please note that we may not be able to comply with requests to delete your personal information if it is necessary to:</p>
+      <ul><li>Complete the transaction for which the personal information was collected, fulfill the terms of a written warranty or product recall conducted in accordance with federal law, and provide a good or service requested by you, or reasonably anticipated within the context of our ongoing business relationship with you, or otherwise perform a contract between you and us;</li><li>Detect security incidents, protect against malicious, deceptive, fraudulent, or illegal activity; or prosecute those responsible for that activity;</li><li>Debug to identify and repair errors that impair existing intended functionality;</li><li>Exercise free speech, ensure the right of another consumer to exercise his or her right of free speech, or exercise another right provided for by law;</li><li>Comply with applicable data protection and communications laws;</li><li>Engage in public or peer-reviewed scientific, historical, or statistical research in the public interest that adheres to all other applicable ethics and privacy laws, when our deletion of the information is likely to render impossible or seriously impair the achievement of such research, provided we have obtained your informed consent;</li><li>Enable solely internal uses that are reasonably aligned with your expectations based on your relationship with us;</li><li>Comply with an existing legal obligation;</li><li>Otherwise use your personal information, internally, lawfully that is compatible with the context in which you provided the information.</li></ul>
+      <h2>Additional GDPR Rights</h2>
+      <p>In addition to the rights already described, if you are located in the European Union or the United Kingdom, you may have the following rights under the General Data Protection Regulation (GDPR):</p>
+      <ul><li>The right to restrict the processing of your personal data in certain circumstances;</li><li>The right to object to the processing of your personal data based on legitimate interests;</li><li>The right to data portability, allowing you to obtain and reuse your personal data for your own purposes across different services;</li><li>The right not to be subject to a decision based solely on automated processing, including profiling, which produces legal or similarly significant effects.</li></ul>
+      <p>You also have the right to lodge a complaint with your local data protection authority. In addition, you may contact the Office of the Privacy Commissioner for Personal Data in Hong Kong if applicable.</p>
+      <h2>Children Under Thirteen</h2>
+      <p>We do not knowingly collect or solicit personal information from anyone under the age of 13. If you are under 13, please do not attempt to register on our Website or send any personal information about yourself to us.</p>
+      <h2>Opt-Out and Unsubscribe from Third-Party Communications</h2>
+      <p>We respect your privacy and provide you with the option to opt out of receiving certain types of communications. If you wish to stop receiving messages from the Company’s third-party partners, you may do so at any time by contacting us at: (<a href="mailto:info@maads.com">info@maads.com</a>)</p>
+      <h2>Email Communications</h2>
+      <p>From time to time, the Company may contact you via email for the purpose of providing announcements, promotional offers, alerts, confirmations, surveys, and/or other general communication. In order to improve our services, we may receive a notification when you open an email from the Company or click on a link therein.</p>
+      <p>If you would like to stop receiving marketing or promotional communications via email from the Company, you may opt out of such communications by clicking on the unsubscribe button in an email.</p>
+      <h2>External Data Storage Sites</h2>
+      <p>We may store your data on servers provided by third-party hosting vendors with whom we have contracted.</p>
+      <h2>Changes to This Statement</h2>
+      <p>The Company reserves the right to change this Policy from time to time. For example, when there are changes in our services, changes in our data protection practices, or changes in the law. When changes to this Policy are significant, we will inform you. You may receive a notice by sending an email to the primary email address specified in your account, by placing a prominent notice on our Website, and/or by updating any privacy information. Your continued use of the website and/or services available after such modifications will constitute your: (a) acknowledgment of the modified Policy; and (b) agreement to abide and be bound by that Policy.</p>
+      <h2>Governing Law and Jurisdiction</h2>
+      <p>This Privacy Policy shall be governed by and construed in accordance with the laws of the Hong Kong Special Administrative Region. Any dispute arising in connection with this Policy shall be subject to the exclusive jurisdiction of the competent courts or arbitration bodies of Hong Kong, as further defined in the Terms of Service of MAADS Ltd.</p>
+      <h2>Contact Information</h2>
+      <p>The Company welcomes your questions or comments regarding this Policy. If you believe that the Company has not adhered to this Policy, please contact the Company at: (<a href="mailto:info@maads.com">info@maads.com</a>) For inquiries regarding your personal data, or to submit a request under your data protection rights, you may contact us at: (<a href="mailto:info@maads.com">info@maads.com</a>)</p>
+    </article>
+  </main>
+
+  <footer class="footer display">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo"><img src="assets/footer/logo.svg" width="52.125" height="52.125" alt=""><span>maads</span></div>
+        <p>The growth partner for emerging technologies and underserved markets.</p>
+      </div>
+      <div class="footer__links">
+        <a class="footer__link" href="#"><span class="footer__icon"><img src="assets/footer/telegram.svg" width="18.65" height="18.07" alt="" style="left: 1.49px; top: 3.77px"></span>Telegram</a>
+        <a class="footer__link" href="#"><span class="footer__icon"><img src="assets/footer/x.svg" width="18.42" height="16.69" alt="" style="left: 1.79px; top: 2.84px"></span>X (Twitter)</a>
+        <a class="footer__link" href="#"><span class="footer__icon"><img src="assets/footer/linkedin.svg" width="22" height="22" alt="" style="inset: 0"></span>LinkedIn</a>
+        <!-- в макете у почты стоит иконка LinkedIn — похоже, временно; заменить на конверт -->
+        <a class="footer__link" href="mailto:sales@maads.com"><span class="footer__icon"><img src="assets/footer/mail.svg" width="22" height="22" alt="" style="inset: 0"></span>sales@maads.com</a>
+        <a class="footer__link footer__link--cta" href="https://cal.com/maads/30min" target="_blank" rel="noopener">Let’s discuss your goals</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__legal">
+        <span>©️2026 MAADS Ltd. All rights reserved</span>
+        <nav><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>
+      </div>
+      <p>Andrea Zakou 2, 2404 Engomi, Nicosia, Cyprus</p>
+    </div>
+  </footer>
+  <!-- ---------- Меню на мобиле ---------- -->
+  <div class="mmenu display" id="mmenu" aria-hidden="true">
+    <div class="mmenu__overlay" data-mmenu-close></div>
+    <div class="mmenu__panel" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="mmenu__top">
+        <a class="logo" href="landing-preview.html" data-mmenu-close><img src="assets/platforms/nav-union.svg" width="22.001" height="22" alt="">maads</a>
+        <button class="mmenu__close" type="button" aria-label="Close menu" data-mmenu-close><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+      <nav class="mmenu__links">
+        <a href="landing-preview.html#industries" style="--i: 0">Industries</a>
+        <a href="landing-preview.html#cases" style="--i: 1">Cases</a>
+        <a href="landing-preview.html#pricing" style="--i: 2">Pricing</a>
+        <a href="landing-preview.html#faq" style="--i: 3">FAQ</a>
+        <a href="blog.html" style="--i: 4">Blog</a>
+      </nav>
+      <a class="btn btn--black" href="https://cal.com/maads/30min" target="_blank" rel="noopener" style="--i: 5">Let’s discuss your goals</a>
+    </div>
+  </div>
+
+
+  <script>
+    /* ---------- Меню на мобиле: открыть кнопкой в шапке; пункт меню закрывает его и прокручивает к блоку ---------- */
+    (() => {
+      const menu = document.getElementById('mmenu');
+      const panel = menu.querySelector('.mmenu__panel');
+      const burger = document.querySelector('.nav__burger');
+      const open = () => {
+        // строка с логотипом и крестиком встаёт ровно на место шапки (обычной или закреплённой)
+        panel.style.setProperty('--bt', Math.max(8, burger.getBoundingClientRect().top) + 'px');
+        menu.classList.add('is-open');
+        menu.setAttribute('aria-hidden', 'false');
+        burger.setAttribute('aria-expanded', 'true');
+        document.documentElement.classList.add('lead-lock');
+        menu.querySelector('.mmenu__close').focus({ preventScroll: true });
+      };
+      const close = () => {
+        if (!menu.classList.contains('is-open')) return;
+        menu.classList.remove('is-open');
+        menu.setAttribute('aria-hidden', 'true');
+        burger.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('lead-lock');
+      };
+      burger.addEventListener('click', open);
+      menu.querySelectorAll('[data-mmenu-close]').forEach(el => el.addEventListener('click', close));
+      menu.querySelectorAll('.mmenu__links a, [data-lead], a[target="_blank"]').forEach(a => a.addEventListener('click', close));   // прокрутка к блоку / форма — после закрытия
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      matchMedia('(min-width: 761px)').addEventListener('change', e => { if (e.matches) close(); });
+    })();
+  </script>
+  <script>
+    /* ---------- Шапка: при прокрутке вверх выезжает сверху и закрепляется, при прокрутке вниз прячется ---------- */
+    (() => {
+      const nav = document.querySelector('.nav');
+      const FLOAT_FROM = 160;   // пока страница почти наверху — обычная шапка первого экрана
+      let lastY = scrollY, ticking = false;
+      const update = () => {
+        ticking = false;
+        const y = scrollY, dy = y - lastY;
+        lastY = y;
+        if (y <= FLOAT_FROM) {
+          nav.classList.remove('is-floating', 'is-shown');
+          return;
+        }
+        if (!nav.classList.contains('is-floating')) {
+          // сначала спрятана за верхним краем — ставим без анимации, иначе она на миг проезжает по экрану
+          nav.style.transition = 'none';
+          nav.classList.add('is-floating');
+          void nav.offsetWidth;
+          nav.style.transition = '';
+          return;
+        }
+        if (dy < -4) nav.classList.add('is-shown');
+        else if (dy > 4) nav.classList.remove('is-shown');
+      };
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
