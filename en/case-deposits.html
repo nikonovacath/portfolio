@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Katya Nikonova’s case study on redesigning the AADS deposit flow.">
+  <title>A unified deposit flow for AADS — Katya Nikonova</title>
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../common.js" defer></script>
+  <link rel="alternate" hreflang="ru" href="https://nikonovacath.com/case-deposits.html">
+</head>
+<body class="case-page case-deposits-page">
+  <div class="case-bar">
+    <nav class="pill case-back" aria-label="Case study navigation">
+      <a href="index.html#work"><svg width="21" height="21" viewBox="0 0 21 21" fill="none" aria-hidden="true"><path d="M13.7293 15.5505C13.9026 15.7097 14 15.9257 14 16.1509C14 16.3761 13.9026 16.5921 13.7293 16.7513C13.556 16.9105 13.3209 17 13.0758 17C12.8306 17 12.5956 16.9105 12.4222 16.7513L6.27137 11.1004C6.18535 11.0217 6.1171 10.9281 6.07054 10.8251C6.02397 10.722 6 10.6116 6 10.5C6 10.3884 6.02397 10.278 6.07054 10.1749C6.1171 10.0719 6.18535 9.97834 6.27137 9.89959L12.4222 4.2487C12.5956 4.08946 12.8306 4 13.0758 4C13.3209 4 13.556 4.08946 13.7293 4.2487C13.9026 4.40794 14 4.62391 14 4.8491C14 5.0743 13.9026 5.29027 13.7293 5.44951L8.23273 10.4993L13.7293 15.5505Z" fill="currentColor"/></svg>all case studies</a>
+    </nav>
+    <nav class="pill" aria-label="Get in touch">
+      <a href="https://docs.google.com/document/d/1qXO7ZtW7u_4Bs9Qx916_HOjPz1ibe1ONBH0c2Yzq_Pg/edit?usp=sharing" target="_blank" rel="noopener">CV</a>
+      <a href="https://t.me/nikonovacath" target="_blank" rel="noopener">telegram</a>
+      <a href="../case-deposits.html" hreflang="ru" aria-label="Russian version">ru</a>
+    </nav>
+  </div>
+
+  <main class="case-main">
+    <header class="case-hero">
+      <div class="case-hero-copy">
+        <h1 class="case-title" data-reveal="soft">A unified deposit flow for AADS</h1>
+        <dl class="case-meta" data-reveal style="--d: 120ms">
+          <div><dt>product:</dt><dd>AADS</dd></div>
+          <div><dt>role:</dt><dd>UX/UI Designer</dd></div>
+          <div><dt>industry:</dt><dd>adtech, web3</dd></div>
+          <div><dt>focus:</dt><dd>payment flow</dd></div>
+        </dl>
+      </div>
+      <div class="case-art hero-cover deposit-art" data-reveal="scale" style="--d: 180ms">
+        <img src="../assets/case-deposits/figma-cover-4x.png" width="2096" height="1380" alt="AADS deposit form">
+      </div>
+    </header>
+
+    <div class="case-body">
+      <hr data-reveal>
+
+      <section class="case-text case-text-tight case-intro" data-reveal>
+        <h2>A form full of tabs and fields became a three-step deposit flow.</h2>
+        <p>Users pick a currency, choose a network or payment method, and then see the amount and payment details. In the first week after release, they made 63 deposits, up from 52 the previous week (+21%).</p>
+      </section>
+
+      <div class="case-video" data-reveal="rise">
+        <video autoplay muted loop playsinline preload="metadata" controls width="1768" height="1012" aria-label="Demo of the AADS deposit flow">
+          <source src="../assets/deposit-demo.webm" type="video/webm">
+          <source src="../assets/deposit-demo.mp4" type="video/mp4">
+          <a href="../assets/deposit-demo.mp4">Open MP4 video</a>
+        </video>
+      </div>
+
+      <section class="case-text case-text-tight" data-reveal>
+        <h2>Context</h2>
+        <p>AADS is an ad network that accepts fiat and crypto payments. Advertisers need to fund their balance before they can launch a campaign.</p>
+      </section>
+
+      <section class="case-text case-text-tight" data-reveal>
+        <h2>The challenge</h2>
+        <p>The deposit form showed everything at once: the balance to fund, network tabs, a coin list, the address, a QR code, a minimum amount, and transfer notes. Users had to make sense of all of it just to make a deposit.</p>
+        <p>We needed to keep every payment option and guide users through the choices in a clear order.</p>
+      </section>
+
+      <section class="case-text case-text-tight" data-reveal>
+        <h2>My role</h2>
+        <p>I owned the flow from start to finish. I reviewed comparable products, designed screens and states, and worked with project managers and engineers on the decisions. This work was part of the <a class="case-inline-link" href="case-aads.html">broader platform redesign</a>.</p>
+      </section>
+
+      <hr data-reveal>
+
+      <section class="case-text" data-reveal>
+        <h2>How deposits worked before</h2>
+        <p>Users first chose which balance to fund. For a campaign deposit, the same form opened a calculator for the number of days they wanted to run ads. Payment methods and networks were arranged in tabs, and users chose a coin from a separate dropdown.</p>
+        <p>The address, QR code, minimum amount, and transfer notes were already visible. As more payment options were added, the tabs became harder to extend and explain.</p>
+      </section>
+
+      <div class="deposit-old-review" data-reveal="rise">
+        <figure>
+          <figcaption>original form</figcaption>
+          <a href="../assets/case-deposits/old-account.png" target="_blank" rel="noopener" aria-label="Enlarge the original deposit form">
+            <img src="../assets/case-deposits/old-account.png" width="873" height="845" alt="Original deposit form" loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <dl aria-label="Problems with the original form">
+          <div>
+            <dt>No clear starting point</dt>
+            <dd>Coin selection, payment details, and warnings all appeared at once.</dd>
+          </div>
+          <div>
+            <dt>Every new network needed a tab</dt>
+            <dd>As the list grew, it became harder to find the right network.</dd>
+          </div>
+          <div>
+            <dt>The address and QR code were separated</dt>
+            <dd>The address was on the left and the QR code on the right, with little to connect them visually.</dd>
+          </div>
+          <div>
+            <dt>The minimum looked like an error</dt>
+            <dd>A standard transfer requirement looked like an error message.</dd>
+          </div>
+          <div>
+            <dt>The full address was hard to verify</dt>
+            <dd>The final characters were hidden.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <hr data-reveal>
+
+      <section class="case-text case-list" data-reveal>
+        <h2>How other products handle deposits</h2>
+        <p>We started by benchmarking ad networks and crypto exchanges. One ad network offered BTC or card payments. Another listed addresses and transfer terms by currency.</p>
+        <p>AADS supports many payment options, and we wanted to keep that flexibility. We drew on a pattern used by crypto exchanges: choose the coin, then the network, then see the address. Each step appears when it’s needed.</p>
+      </section>
+      <div class="deposit-benchmarks" data-reveal="rise">
+        <figure>
+          <a class="benchmark-shot" href="../assets/case-deposits/benchmark-1370.png" target="_blank" rel="noopener" aria-label="Enlarge the BTC or card selection">
+            <span><img src="../assets/case-deposits/benchmark-1370.png" alt="Deposit form with a choice between BTC and card" loading="lazy"></span>
+          </a>
+          <figcaption>
+            <p class="benchmark-kind">Ad network</p>
+            <h3>BTC or card</h3>
+            <p>Both payment methods are visible immediately. In AADS, the list would be much longer.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="benchmark-shot" href="../assets/case-deposits/benchmark-1371.png" target="_blank" rel="noopener" aria-label="Enlarge the payment details by currency">
+            <span><img src="../assets/case-deposits/benchmark-1371.png" alt="Separate payment details for each currency" loading="lazy"></span>
+          </a>
+          <figcaption>
+            <p class="benchmark-kind">Ad network</p>
+            <h3>Payment details by currency</h3>
+            <p>Addresses and terms are visible immediately, but each additional currency makes the page longer.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="benchmark-shot" href="../assets/case-deposits/benchmark-1372.png" target="_blank" rel="noopener" aria-label="Enlarge the exchange deposit screen">
+            <span><img src="../assets/case-deposits/benchmark-1372.png" alt="Crypto exchange deposit form with coin and network selection" loading="lazy"></span>
+          </a>
+          <figcaption>
+            <p class="benchmark-kind">Crypto exchange</p>
+            <h3>Coin first, then network</h3>
+            <p>Payment details appear after the selection. This supports many options without displaying a long list of addresses.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <hr data-reveal>
+
+      <section class="case-text case-list" data-reveal>
+        <h2>Redesigning the deposit flow</h2>
+        <p>We broke the deposit flow into three steps: pick a currency, choose a network or payment method, and review the amount and payment details.</p>
+        <ol>
+          <li><strong>Currency.</strong> We used company data to put BTC, USDT, BNB, and SOL in quick selection. Other currencies are searchable.</li>
+          <li><strong>Network or payment method.</strong> The form shows which options are available for the selected currency.</li>
+          <li><strong>Amount and payment details.</strong> Users can see the USD equivalent and get the details they need to transfer funds. For campaign deposits, we kept the budget calculator.</li>
+        </ol>
+        <p>We considered a separate payment page and kept the deposit in a modal so advertisers could fund their balance and get back to their campaign from the same page.</p>
+      </section>
+
+      <section class="case-text" data-reveal>
+        <h2>Selection and payment details in one window</h2>
+        <p>The first version split the flow across two screens. Users chose a currency and network on the first, then saw the address and transfer terms on the second. We brought them together because comparing networks meant going back to the selection screen each time.</p>
+        <p>The steps stayed in order. Payment details appear once a method is selected, and the address and terms update in place when the currency or network changes.</p>
+        <p>Card payments follow a separate path through Changelly. The amount is shown in fiat, and the form explains that funds are credited in BTC. For Lightning, we added a note about transfer speed.</p>
+      </section>
+      <figure class="case-figure" data-reveal="rise">
+        <a href="../assets/case-deposits/final-form-4x.png" target="_blank" rel="noopener" aria-label="Enlarge the final deposit form">
+          <img src="../assets/case-deposits/final-form-4x.png" width="1120" height="424" alt="Final deposit form" loading="lazy" decoding="async">
+        </a>
+      </figure>
+
+      <hr data-reveal>
+
+      <section class="case-results" data-reveal>
+        <h2>Outcomes</h2>
+        <ul>
+          <li>We designed currency search and switching, minimum deposit warnings, first-deposit guidance, and a pending deposit state. We also adapted the form for mobile.</li>
+          <li>In the first week after release, users made 63 deposits, up from 52 the previous week (+21%).</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer id="contact" class="case-footer">
+      <nav class="pill" aria-label="Contact" data-reveal>
+        <a href="https://docs.google.com/document/d/1qXO7ZtW7u_4Bs9Qx916_HOjPz1ibe1ONBH0c2Yzq_Pg/edit?usp=sharing" target="_blank" rel="noopener">CV</a>
+        <a href="https://t.me/nikonovacath" target="_blank" rel="noopener">telegram</a>
+        <a href="https://www.linkedin.com/in/nikonovacath">linkedin</a>
+        <a href="mailto:nikonovacath@gmail.com">email</a>
+      </nav>
+      <a class="signature" href="index.html" data-reveal="soft" style="--d: 120ms">katya nikonova</a>
+    </footer>
+  </main>
+</body>
+</html>

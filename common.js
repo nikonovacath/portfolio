@@ -84,13 +84,14 @@ if (processCollage) {
 
 const casePage = document.querySelector('.case-main');
 if (casePage) {
+  const english = document.documentElement.lang === 'en';
   const viewer = document.createElement('dialog');
   viewer.className = 'case-image-viewer';
-  viewer.setAttribute('aria-label', 'Просмотр изображения');
+  viewer.setAttribute('aria-label', english ? 'Image viewer' : 'Просмотр изображения');
   viewer.innerHTML = `
     <div class="case-image-toolbar">
-      <a target="_blank" rel="noopener">Оригинал ↗</a>
-      <button type="button" aria-label="Закрыть изображение" autofocus>×</button>
+      <a target="_blank" rel="noopener">${english ? 'Original' : 'Оригинал'} ↗</a>
+      <button type="button" aria-label="${english ? 'Close image' : 'Закрыть изображение'}" autofocus>×</button>
     </div>
     <img alt="">
   `;
@@ -125,7 +126,7 @@ if (casePage) {
     if (!link) {
       image.tabIndex = 0;
       image.setAttribute('role', 'button');
-      image.setAttribute('aria-label', image.alt ? `Увеличить — ${image.alt}` : 'Увеличить концепт');
+      image.setAttribute('aria-label', image.alt ? `${english ? 'Enlarge' : 'Увеличить'}: ${image.alt}` : english ? 'Enlarge concept' : 'Увеличить концепт');
       image.addEventListener('keydown', event => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
@@ -142,12 +143,12 @@ if (casePage) {
   for (const compare of casePage.querySelectorAll('.compare')) {
     const controls = document.createElement('div');
     controls.className = 'case-compare-zoom';
-    for (const [selector, label] of [['.compare-before', 'До'], ['.compare-after', 'После']]) {
+    for (const [selector, label] of [['.compare-before', english ? 'Before' : 'До'], ['.compare-after', english ? 'After' : 'После']]) {
       const image = compare.querySelector(selector);
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = `${label} ↗`;
-      button.setAttribute('aria-label', `Увеличить интерфейс ${label.toLowerCase()} редизайна`);
+      button.setAttribute('aria-label', english ? `Enlarge ${label.toLowerCase()} view` : `Увеличить интерфейс ${label.toLowerCase()} редизайна`);
       button.addEventListener('click', () => viewImage(image, button));
       controls.append(button);
     }
