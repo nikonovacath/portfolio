@@ -30,7 +30,14 @@
 
   function go(i, smooth = true) {
     const n = Math.max(0, Math.min(slides.length - 1, i));
-    slides[n].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: mobile.matches ? 'start' : 'center' });
+    const scrollTarget = scroller();
+    const slide = slides[n].getBoundingClientRect();
+    const viewportTop = mobile.matches ? 0 : deck.getBoundingClientRect().top;
+    const centerOffset = mobile.matches ? 0 : (deck.clientHeight - slide.height) / 2;
+    scrollTarget.scrollTo({
+      top: scrollTarget.scrollTop + slide.top - viewportTop - centerOffset,
+      behavior: smooth ? 'smooth' : 'instant',
+    });
     setCurrent(n);
   }
 
