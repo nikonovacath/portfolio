@@ -310,23 +310,19 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (max-width: 760px) {
   .intro { margin-top: 64px; }
-  .identity {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 14px;
-    align-items: center;
+  .identity { gap: 14px; }
+  .identity-links { flex: 1; }
+  .identity nav.pill { max-width: 100%; }
+  .identity nav.pill > :first-child { padding-inline-start: 16px; }
+  .identity .pill-arrow {
+    position: sticky;
+    inset-inline-end: 0;
+    z-index: 1;
+    background: #f9f9f9;
   }
-  .identity .portrait { grid-area: 2 / 1; width: 74px; }
-  .identity-links { display: contents; }
-  .identity nav.pill {
-    grid-area: 1 / 1 / 2 / -1;
-    justify-self: start;
-    max-width: 100%;
-  }
-  .identity .signature { grid-area: 2 / 2; justify-self: start; margin: 0; }
   .portrait { flex-basis: 74px; height: 74px; border-radius: 18px; }
   .portrait img { width: 98px; height: 98px; margin: -12px; }
-  .identity-links { padding-top: 0; }
+  .identity-links { padding-top: 5px; }
   .pill > * { padding-inline: 12px; }
   .pill .pill-arrow { padding-inline: 12px; }
   .signature { margin-left: 12px; }
