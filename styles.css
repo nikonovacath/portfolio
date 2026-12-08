@@ -174,7 +174,6 @@ h1 strong { font-weight: 500; }
 }
 .showcase {
   margin: 121px auto 0;
-  max-width: 1400px;
   overflow-x: clip;
   overflow-y: visible;
 }
