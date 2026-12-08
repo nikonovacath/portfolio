@@ -71,6 +71,17 @@ nav.pill {
     inset 0 -1px 0 rgb(255 255 255 / .67),
     0 3px 23.2px -7px rgb(0 0 0 / .19);
 }
+.identity nav.pill {
+  width: max-content;
+  max-width: calc(50vw + 170px);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.identity nav.pill > * { flex: 0 0 auto; }
+@media (max-width: 760px) {
+  .identity nav.pill { max-width: calc(100vw - 150px); }
+}
 nav.pill > :not(:first-child)::before {
   inset-inline-start: -7px;
   width: 14px;
