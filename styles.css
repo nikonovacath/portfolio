@@ -81,8 +81,6 @@ nav.pill {
   max-width: calc(50vw + 170px);
 }
 nav.pill > * { flex: 0 0 auto; }
-nav.pill > a[hreflang] { display: inline-flex; align-items: center; gap: 5px; }
-nav.pill > a[hreflang] img { flex: none; }
 nav.pill > :not(:first-child)::before {
   inset-inline-start: -7px;
   width: 14px;
@@ -173,6 +171,7 @@ h1 strong { font-weight: 500; }
   font: 400 16px/22px Geist, sans-serif;
   letter-spacing: -.02em;
 }
+html[lang="en"] .intro-copy { text-wrap: balance; }
 .showcase {
   margin: 121px auto 0;
   overflow-x: clip;
