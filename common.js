@@ -36,14 +36,19 @@ if ('IntersectionObserver' in window) {
 
 const revealItems = document.querySelectorAll('[data-reveal]');
 if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver(entries => {
+  const reveal = (entries, observer) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
+      observer.unobserve(entry.target);
     }
-  }, {threshold: .12, rootMargin: '0px 0px -6% 0px'});
-  revealItems.forEach(item => revealObserver.observe(item));
+  };
+  const revealObserver = new IntersectionObserver(reveal, {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+  const earlyRevealObserver = new IntersectionObserver(reveal, {rootMargin: '0px 0px 48px 0px'});
+  revealItems.forEach(item => {
+    const observer = item.hasAttribute('data-reveal-early') ? earlyRevealObserver : revealObserver;
+    observer.observe(item);
+  });
 } else {
   revealItems.forEach(item => item.classList.add('is-visible'));
 }

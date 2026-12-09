@@ -23,8 +23,12 @@ button { font: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid #587bc6; outline-offset: 4px; }
 [id] { scroll-margin-block-start: 24px; }
 .intro {
-  width: min(647px, calc(100% - 48px));
-  margin: 139px auto 0;
+  width: min(1040px, calc(100% - 48px));
+  min-height: 70vh;
+  min-height: 70svh;
+  margin: 0 auto;
+  padding-block: 32px;
+  align-content: center;
 }
 .identity { display: flex; align-items: flex-start; gap: 23px; }
 .portrait { overflow: clip; flex: 0 0 102px; height: 102px; border-radius: 24px; }
@@ -200,7 +204,7 @@ html[lang="en"] .intro-copy { text-wrap: balance; }
 .tile-small { width: 234px; height: 234px; border-radius: 19px; }
 .tile-medium { width: 267px; height: 267px; border-radius: 21.722px; }
 .tile-large { width: 295px; height: 295px; border-radius: 24px; }
-.content { width: min(1120px, calc(100% - 48px)); margin: 84px auto 0; }
+.content { width: min(1040px, calc(100% - 48px)); margin: 84px auto 0; }
 h2 { font-size: 60px; line-height: .9; font-weight: 400; letter-spacing: -.05em; text-transform: lowercase; }
 .cases { display: grid; gap: 25px; margin-top: 37px; }
 .case {
@@ -311,7 +315,6 @@ footer .signature::before { background-image: url("assets/footer-selection-start
 footer .signature::after { background-image: url("assets/footer-selection-end.svg"); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (max-width: 760px) {
-  .intro { margin-top: 64px; }
   .identity { gap: 18px; align-items: center; }
   .identity-links {
     flex: 1;
@@ -402,14 +405,14 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  width: min(1120px, calc(100% - 48px));
+  width: min(1040px, calc(100% - 48px));
   margin: 16px auto 0;
   pointer-events: none;
 }
 .case-back > a { display: flex; align-items: center; gap: 4px; padding-inline-start: 14px; }
 .case-back svg { flex: none; }
 .case-bar .pill { pointer-events: auto; }
-.case-main { width: min(1120px, calc(100% - 48px)); margin: 34px auto 0; }
+.case-main { width: min(1040px, calc(100% - 48px)); margin: 34px auto 0; }
 .case-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; }
 .case-hero-copy { flex: 0 1 664px; min-width: 0; }
 .case-title { max-width: 664px; margin: 0; font-size: 80px; line-height: 70px; letter-spacing: -.05em; text-transform: lowercase; }
