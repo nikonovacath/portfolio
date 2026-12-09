@@ -64,9 +64,19 @@ document.addEventListener('click', event => {
 new IntersectionObserver(([entry]) => {
   if (!mobileMenu.matches && !entry.isIntersecting) setPortfolioMenuExpanded(false);
 }).observe(portfolioMenu);
+function updateMenuScrollHint() {
+  const remaining = portfolioMenu.scrollWidth - portfolioMenu.clientWidth - portfolioMenu.scrollLeft;
+  portfolioMenu.toggleAttribute('data-scroll-left', mobileMenu.matches && portfolioMenu.scrollLeft > 1);
+  portfolioMenu.toggleAttribute('data-scroll-right', mobileMenu.matches && remaining > 1);
+}
+portfolioMenu.addEventListener('scroll', updateMenuScrollHint, {passive: true});
+new ResizeObserver(updateMenuScrollHint).observe(portfolioMenu);
+document.fonts.ready.then(updateMenuScrollHint);
+
 function syncMobileMenu() {
   setPortfolioMenuExpanded(mobileMenu.matches, false);
   portfolioMenu.scrollLeft = 0;
+  updateMenuScrollHint();
 }
 mobileMenu.addEventListener('change', syncMobileMenu);
 syncMobileMenu();

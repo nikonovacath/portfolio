@@ -80,6 +80,7 @@ nav.pill {
     inset 0 -1px 0 rgb(255 255 255 / .67),
     0 3px 23.2px -7px rgb(0 0 0 / .19);
 }
+.mobile-menu-frame { display: contents; }
 .identity nav.pill {
   width: max-content;
   max-width: calc(50vw + 170px);
@@ -324,7 +325,29 @@ footer .signature::after { background-image: url("assets/footer-selection-end.sv
     align-items: flex-start;
     padding-block-start: 0;
   }
-  .identity nav.pill { max-width: 100%; }
+  .mobile-menu-frame {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    border-radius: 33px;
+    box-shadow: 0 3px 23.2px -7px rgb(0 0 0 / .19);
+  }
+  .identity nav.pill {
+    max-width: 100%;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / .83),
+      inset 1px 0 0 rgb(255 255 255 / .31),
+      inset -1px 0 0 rgb(255 255 255 / .31),
+      inset 0 -1px 0 rgb(255 255 255 / .67);
+  }
+  .identity nav.pill:is([data-scroll-left], [data-scroll-right]) {
+    --fade-left: 0px;
+    --fade-right: 0px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  }
+  .identity nav.pill[data-scroll-left] { --fade-left: 24px; }
+  .identity nav.pill[data-scroll-right] { --fade-right: 24px; }
   .identity .signature { margin: 10px 0 0 16px; }
   .portrait { flex-basis: 82px; height: 82px; border-radius: 19px; }
   .portrait img { width: 110px; height: 110px; margin: -14px; }
