@@ -2,11 +2,13 @@ const menuToggle = document.querySelector('.identity .pill-arrow');
 const portfolioMenu = menuToggle.closest('nav');
 const extraItems = [...portfolioMenu.querySelectorAll('.pill-extra')];
 let menuResize;
+let menuCloseTimer;
 let menuContentMotion = [];
 const mobileMenu = matchMedia('(max-width: 760px)');
 const menuMotionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 
 function setPortfolioMenuExpanded(expanded, animate = true) {
+  clearTimeout(menuCloseTimer);
   if (menuToggle.hidden === expanded) return;
   const before = portfolioMenu.getBoundingClientRect();
   menuResize?.cancel();
@@ -32,6 +34,17 @@ function setPortfolioMenuExpanded(expanded, animate = true) {
   ));
 }
 
+portfolioMenu.addEventListener('pointerenter', () => clearTimeout(menuCloseTimer));
+portfolioMenu.addEventListener('pointerleave', event => {
+  if (mobileMenu.matches || event.pointerType !== 'mouse' || !menuToggle.hidden) return;
+  clearTimeout(menuCloseTimer);
+  menuCloseTimer = setTimeout(() => setPortfolioMenuExpanded(false), 1000);
+});
+menuToggle.addEventListener('pointerenter', event => {
+  if (!mobileMenu.matches && event.pointerType === 'mouse') {
+    setPortfolioMenuExpanded(true);
+  }
+});
 menuToggle.addEventListener('click', event => {
   setPortfolioMenuExpanded(true);
   if (event.detail === 0) extraItems[0].focus({ preventScroll: true });
