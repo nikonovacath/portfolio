@@ -315,6 +315,7 @@ footer .signature::before { background-image: url("assets/footer-selection-start
 footer .signature::after { background-image: url("assets/footer-selection-end.svg"); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (max-width: 760px) {
+  .intro { min-height: 80vh; min-height: 80svh; }
   .identity { gap: 18px; align-items: center; }
   .identity-links {
     flex: 1;
