@@ -3,6 +3,7 @@ const portfolioMenu = menuToggle.closest('nav');
 const extraItems = [...portfolioMenu.querySelectorAll('.pill-extra')];
 let menuResize;
 let menuCloseTimer;
+let hoverLinkGuardUntil = 0;
 let menuContentMotion = [];
 const mobileMenu = matchMedia('(max-width: 760px)');
 const menuMotionPreference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -42,6 +43,7 @@ portfolioMenu.addEventListener('pointerleave', event => {
 });
 menuToggle.addEventListener('pointerenter', event => {
   if (!mobileMenu.matches && event.pointerType === 'mouse') {
+    hoverLinkGuardUntil = performance.now() + 400;
     setPortfolioMenuExpanded(true);
   }
 });
@@ -50,7 +52,14 @@ menuToggle.addEventListener('click', event => {
   if (event.detail === 0) extraItems[0].focus({ preventScroll: true });
 });
 document.addEventListener('click', event => {
-  if (!mobileMenu.matches && !portfolioMenu.contains(event.target)) setPortfolioMenuExpanded(false);
+  if (mobileMenu.matches) return;
+  if (!portfolioMenu.contains(event.target)) {
+    setPortfolioMenuExpanded(false);
+    return;
+  }
+  if (event.detail > 0 && performance.now() < hoverLinkGuardUntil && event.target.closest('a.pill-extra')) {
+    event.preventDefault();
+  }
 }, { capture: true });
 new IntersectionObserver(([entry]) => {
   if (!mobileMenu.matches && !entry.isIntersecting) setPortfolioMenuExpanded(false);
