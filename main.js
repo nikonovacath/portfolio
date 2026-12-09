@@ -36,6 +36,9 @@ menuToggle.addEventListener('click', event => {
   setPortfolioMenuExpanded(true);
   if (event.detail === 0) extraItems[0].focus({ preventScroll: true });
 });
+document.addEventListener('click', event => {
+  if (!mobileMenu.matches && !portfolioMenu.contains(event.target)) setPortfolioMenuExpanded(false);
+}, { capture: true });
 new IntersectionObserver(([entry]) => {
   if (!mobileMenu.matches && !entry.isIntersecting) setPortfolioMenuExpanded(false);
 }).observe(portfolioMenu);
